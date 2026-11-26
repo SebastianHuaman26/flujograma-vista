@@ -170,4 +170,64 @@
 .project-extra .track-shell--scroll::before { background: linear-gradient(90deg, #FFFDF7 5%, rgba(255,253,247,0)); }
 .project-extra .track-shell--scroll::after { background: linear-gradient(270deg, #FFFDF7 5%, rgba(255,253,247,0)); }
 
+.progress-block-copy { flex: 1 1 auto; min-width: 0; }
+.progress-block-copy small { overflow-wrap: anywhere; }
+.progress-block .progress-dial--mini {
+  width: 32px; height: 32px; flex: 0 0 32px; margin-left: auto;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+}
+.progress-dial--mini::before { inset: 4px; }
+.progress-dial--mini .progress-value { font-size: 8px; }
+.progress-dial--mini .progress-value small { font-size: 6px; }
+
+#flujo-3.flow-card--soft-muted,
+#flujo-6.flow-card--soft-muted,
+#flujo-4.flow-card--soft-muted > .flow-summary,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-band,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-grid > .unit-card,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-footer,
+#flujo-5.flow-card--soft-muted > .flow-summary,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--soft-muted:not(.flow-body-inner--step-05),
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--step-05 > .flow-section-head,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-footer {
+  opacity: .34; filter: saturate(.35);
+  transition: opacity .2s ease, filter .2s ease;
+}
+#flujo-3.flow-card--soft-muted:hover,
+#flujo-6.flow-card--soft-muted:hover,
+#flujo-4.flow-card--soft-muted > .flow-summary:hover,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-band:hover,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-grid > .unit-card:hover,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-footer:hover,
+#flujo-5.flow-card--soft-muted > .flow-summary:hover,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--soft-muted:not(.flow-body-inner--step-05):hover,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--step-05 > .flow-section-head:hover,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-footer:hover {
+  opacity: .66; filter: saturate(.70);
+}
+#flujo-3.flow-card--soft-muted:focus-within,
+#flujo-6.flow-card--soft-muted:focus-within,
+#flujo-4.flow-card--soft-muted > .flow-summary:focus-within,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-band:focus-within,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-grid > .unit-card:focus-within,
+#flujo-4.flow-card--soft-muted > .flow-body > .digit-footer:focus-within,
+#flujo-5.flow-card--soft-muted > .flow-summary:focus-within,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--soft-muted:not(.flow-body-inner--step-05):focus-within,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--step-05 > .flow-section-head:focus-within,
+#flujo-5.flow-card--soft-muted > .flow-body > .flow-footer:focus-within {
+  opacity: 1; filter: saturate(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  #flujo-3.flow-card--soft-muted,
+  #flujo-6.flow-card--soft-muted,
+  #flujo-4.flow-card--soft-muted > .flow-summary,
+  #flujo-4.flow-card--soft-muted > .flow-body > .digit-band,
+  #flujo-4.flow-card--soft-muted > .flow-body > .digit-grid > .unit-card,
+  #flujo-4.flow-card--soft-muted > .flow-body > .digit-footer,
+  #flujo-5.flow-card--soft-muted > .flow-summary,
+  #flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--soft-muted,
+  #flujo-5.flow-card--soft-muted > .flow-body > .flow-body-inner--step-05 > .flow-section-head,
+  #flujo-5.flow-card--soft-muted > .flow-body > .flow-footer { transition: none; }
+}
+
 @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }

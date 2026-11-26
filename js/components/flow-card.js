@@ -24,8 +24,12 @@ function renderBodySection(flow, section) {
       ${section.period ? `<span class="flow-section-title">${esc(section.period)}</span>` : ''}
       <span class="flow-section-count">${total} pasos</span>
     </div>` : '';
-  const sectionClass = section.owner === 'yesely' && section.steps ? ' flow-body-inner--faenf' : '';
-  return `<div class="flow-body-inner${sectionClass}">
+  const sectionClass = [
+    section.owner === 'yesely' && section.steps ? 'flow-body-inner--faenf' : '',
+    flow.visualModifier === 'soft-muted' ? 'flow-body-inner--soft-muted' : '',
+    section.steps?.includes('f5s5') ? 'flow-body-inner--step-05' : ''
+  ].filter(Boolean).join(' ');
+  return `<div class="flow-body-inner${sectionClass ? ` ${sectionClass}` : ''}">
     ${head}
     ${inner}
   </div>`;
@@ -42,6 +46,7 @@ function renderFlowBody(flow) {
 }
 
 function renderFlow(flow) {
+  const visualModifier = flow.visualModifier === 'soft-muted' ? ' flow-card--soft-muted' : '';
   const countLabel = flow.kind === 'digitacion'
     ? `${flow.lanes.length} líneas`
     : flow.kind === 'projects'
@@ -54,7 +59,7 @@ function renderFlow(flow) {
         ${flow.footer.flow ? `<button type="button" class="inline-link" data-goto-flow="${esc(flow.footer.flow)}">${esc(flow.footer.linkLabel)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>` : ''}
       </div>`
     : '';
-  return `<details class="flow-card" id="flujo-${Number(flow.n)}" data-flow="${Number(flow.n)}" style="--tone:${flow.tone};--tone-bg:${flow.toneBg}">
+  return `<details class="flow-card${visualModifier}" id="flujo-${Number(flow.n)}" data-flow="${Number(flow.n)}" style="--tone:${flow.tone};--tone-bg:${flow.toneBg}">
     <summary class="flow-summary">
       <span class="flow-id">${pad2(flow.n)}</span>
       <span class="flow-head-copy">
@@ -89,7 +94,7 @@ function renderFlow(flow) {
           </div>
         </article>
       </div>` : ''}
-      ${flow.bodySections ? renderFlowBody(flow) : `<div class="flow-body-inner">${renderFlowBody(flow)}</div>`}
+      ${flow.bodySections ? renderFlowBody(flow) : `<div class="flow-body-inner${flow.visualModifier === 'soft-muted' ? ' flow-body-inner--soft-muted' : ''}">${renderFlowBody(flow)}</div>`}
       ${footer}
     </div>
   </details>`;

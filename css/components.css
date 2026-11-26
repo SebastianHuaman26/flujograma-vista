@@ -95,7 +95,7 @@
     }
     .hero h1 {
       margin-top: 18px; max-width: 850px;
-      font-size: clamp(2.5rem, 5.2vw, 4.35rem); line-height: 1.02;
+      font-size: clamp(2.7rem, 5.6vw, 4.65rem); line-height: 1.02;
       font-weight: 700; letter-spacing: -.045em; text-wrap: balance;
     }
     .hero h1 .text-gold { color: var(--gold); }
@@ -646,6 +646,15 @@
     .project-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tone, var(--red)); }
     .project-card:hover { border-color: #DCD5C7; box-shadow: 0 14px 32px -30px rgba(23,25,20,.55); }
     .project-card.is-muted { opacity: .34; filter: saturate(.35); }
+    #flujo-7 .project-card--soft-muted {
+      opacity: .34; filter: saturate(.35);
+      transition: opacity .2s ease, filter .2s ease;
+    }
+    #flujo-7 .project-card--soft-muted:hover { opacity: .66; filter: saturate(.70); }
+    #flujo-7 .project-card--soft-muted:focus-within { opacity: 1; filter: saturate(1); }
+    @media (prefers-reduced-motion: reduce) {
+      #flujo-7 .project-card--soft-muted { transition: none; }
+    }
     #flujo-7 .project-card[hidden] { display: none !important; }
     .project-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     .project-icon { width: 34px; height: 34px; border-radius: 9px; flex: 0 0 auto; display: grid; place-items: center; background: #F7F4EC; color: var(--tone, var(--red)); border: 1px solid #EEE9DE; font-size: 11px; }
@@ -674,8 +683,11 @@
     .project-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #EEE9DE; color: #5F6359; font-size: 10px; }
     .project-foot span { display: inline-flex; align-items: center; gap: 4px; }
     .project-foot i { color: var(--tone, var(--red)); font-size: 10px; }
-    .project-foot .close-date { color: #8A6300; font-weight: 500; }
+    .project-foot .close-date, .project-foot-actions--standalone .close-date { color: #8A6300; font-weight: 500; }
     .project-foot-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .project-foot-actions--standalone { margin-top: 0; padding: 0; border: 0; }
+    .project-foot-actions--standalone > .close-date { display: inline-flex; align-items: center; gap: 4px; }
+    .project-foot-actions--standalone > .close-date i { color: var(--tone, var(--red)); font-size: 10px; }
     .project-link {
       display: inline-flex; align-items: center; gap: 6px;
       min-height: 34px; padding: 0 11px; border: 0; border-radius: 8px;

@@ -59,14 +59,17 @@ function projectCoverage(block) {
 }
 
 function projectFoot(project) {
-  return `<div class="project-foot">
-    <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i>${esc(project.foot)}</span>
-    <span class="project-foot-actions">
-      ${project.link ? `<a class="project-link" href="${esc(project.link.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-drive" aria-hidden="true"></i>${esc(project.link.label)}</a>` : ''}
-      ${project.mockup ? `<a class="project-link" href="${esc(project.mockup.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-display" aria-hidden="true"></i>${esc(project.mockup.label)}</a>` : ''}
-      <span class="close-date"><i class="fa-solid ${esc(project.footIcon)}" aria-hidden="true"></i>${esc(project.status)}</span>
-    </span>
-  </div>`;
+  const summary = project.foot
+    ? `<span><i class="fa-solid ${esc(project.footIcon || 'fa-circle-check')}" aria-hidden="true"></i>${esc(project.foot)}</span>`
+    : '';
+  const actionItems = `
+    ${project.link ? `<a class="project-link" href="${esc(project.link.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-drive" aria-hidden="true"></i>${esc(project.link.label)}</a>` : ''}
+    ${project.mockup ? `<a class="project-link" href="${esc(project.mockup.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-display" aria-hidden="true"></i>${esc(project.mockup.label)}</a>` : ''}
+    <span class="close-date"><i class="fa-solid ${esc(project.footIcon || 'fa-circle-check')}" aria-hidden="true"></i>${esc(project.footStatus || project.status)}</span>
+  `;
+  const actions = `<span class="project-foot-actions">${actionItems}</span>`;
+  if (!summary) return `<div class="project-foot-actions project-foot-actions--standalone">${actionItems}</div>`;
+  return `<div class="project-foot">${summary}${actions}</div>`;
 }
 
 function renderProjectProgress(progress) {
@@ -88,7 +91,7 @@ function renderProjectProgress(progress) {
       </div>` : ''}
     </div>
     <div class="progress-blocks">
-      ${progress.blocks.map(block => `<span class="progress-block progress-block--${esc(block.state)}"><span class="progress-block-dot"></span><span><b>${esc(block.label)}</b><small>${esc(block.note)}</small></span></span>`).join('')}
+      ${progress.blocks.map(block => `<span class="progress-block progress-block--${esc(block.state)}"><span class="progress-block-dot"></span><span class="progress-block-copy"><b>${esc(block.label)}</b><small>${esc(block.note)}</small></span>${Number.isFinite(block.progress) ? `<span class="progress-dial progress-dial--mini" style="--p:${block.progress}" role="img" aria-label="${block.progress}% de avance del bloque"><span class="progress-value">${block.progress}<small>%</small></span></span>` : ''}</span>`).join('')}
     </div>
   </div>`;
 }
@@ -137,7 +140,8 @@ function renderProjectExtra(extra) {
 }
 
 function renderProjectCompact(project) {
-  return `<article class="project-card" data-matchable data-people="${esc(project.people.join(','))}" data-systems="${esc(project.systems.join(','))}" style="--tone:${project.tone}">
+  const visualModifier = project.visualModifier === 'soft-muted' ? ' project-card--soft-muted' : '';
+  return `<article class="project-card${visualModifier}" data-matchable data-people="${esc(project.people.join(','))}" data-systems="${esc(project.systems.join(','))}" style="--tone:${project.tone}">
     ${projectHead(project)}
     ${projectMeta(project)}
     ${projectScope(project)}

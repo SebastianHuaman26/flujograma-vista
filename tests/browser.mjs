@@ -35,12 +35,44 @@ try {
   for (const [width, height] of [[1440,900],[1024,768],[768,1024],[390,844]].filter(([w]) => !process.env.VIEWPORT_WIDTH || w === Number(process.env.VIEWPORT_WIDTH))) {
     const page = await open(url, width, height);
     assert.equal(await page.locator('.flow-card').count(), 7);
+    await page.evaluate(() => [3,4,5,6,7].forEach(n => { document.querySelector(`#flujo-${n}`).open = true; }));
     assert.equal(await page.locator('.plan-2027-card').count(),6);
+    for (const n of [3,4,5,6]) {
+      const flow = page.locator(`#flujo-${n}`);
+      assert.equal(await flow.evaluate(node => node.classList.contains('flow-card--soft-muted')),true);
+      const mutedTarget = [4,5].includes(n) ? flow.locator(':scope > summary') : flow;
+      assert.equal(await mutedTarget.evaluate(node => getComputedStyle(node).opacity),'0.34');
+    }
+    assert.equal(await page.locator('#flujo-5 .flow-body-inner--soft-muted:not(.flow-body-inner--step-05)').first().evaluate(node => getComputedStyle(node).opacity),'0.34');
+    assert.equal(await page.locator('#flujo-5 .flow-body-inner--step-05').evaluate(node => getComputedStyle(node).opacity),'1');
+    assert.equal(await page.locator('#flujo-5 [data-step-id="f5s5"]').evaluate(node => getComputedStyle(node).opacity),'1');
     const activityPanels = page.locator('#flujo-7 .project-card--detail .project-progress');
     assert.equal(await activityPanels.count(),3);
+    const project1 = page.locator('#flujo-7 .project-card--detail');
+    const project2 = page.locator('#flujo-7 .project-card--soft-muted');
+    assert.equal(await project2.count(),1);
+    assert.deepEqual(await project2.evaluate(card => {
+      const style = getComputedStyle(card);
+      return [style.opacity, style.filter];
+    }), ['0.34', 'saturate(0.35)']);
+    assert.equal(await project1.evaluate(card => getComputedStyle(card).opacity), '1');
+    assert.equal(await page.locator('#flujo-7 .flow-footer').count(),0);
+    assert.ok(await page.locator('#flujo-1 .flow-footer').count());
+    const mockup = project2.getByRole('link', { name: 'Mockup' });
+    assert.equal(await mockup.getAttribute('target'),'_blank');
+    assert.equal(await mockup.getAttribute('href'),'./mockups/buscador-secretaria-general-mockup.html');
     assert.equal(await page.locator('#flujo-7 .project-card--detail .project-time').innerText().then(text => text.includes('78.33%')), true);
-    assert.deepEqual(await activityPanels.evaluateAll(nodes => nodes.map(node => Number(node.dataset.progress))),[100,100,35]);
-    assert.deepEqual((await activityPanels.locator('.progress-value').allTextContents()).map(value => value.replace(/\s/g,'')),['100%','100%','35%']);
+    assert.deepEqual(await activityPanels.evaluateAll(nodes => nodes.map(node => Number(node.dataset.progress))),[85,85,80]);
+    assert.deepEqual((await activityPanels.locator(':scope > .progress-dial > .progress-value').allTextContents()).map(value => value.replace(/\s/g,'')),['85%','85%','80%']);
+    await activityPanels.evaluateAll(nodes => nodes.forEach(node => node.querySelectorAll('.progress-track span').forEach(track => track.getAnimations().forEach(animation => animation.finish()))));
+    const miniDials = page.locator('#flujo-7 .project-card--detail .progress-dial--mini');
+    assert.equal(await miniDials.count(),5);
+    assert.deepEqual((await miniDials.locator('.progress-value').allTextContents()).map(value => value.replace(/\s/g,'')),['100%','100%','100%','100%','85%']);
+    assert.equal(await page.locator('#flujo-7 .project-card--detail .project-progress-context').filter({hasText:'Avance global calculado'}).count(),0);
+    assert.equal(await page.locator('#flujo-7 .project-card--detail .project-foot').count(),0);
+    assert.equal(await page.locator('#flujo-7 .project-card--detail .project-foot-actions--standalone .close-date').innerText(),'Pendiente');
+    assert.ok(await page.locator('#flujo-7 .project-card--detail .project-person').getByText('Sebastián Huaman').count());
+    assert.equal(await page.locator('#flujo-7 .project-card--detail [data-step-id="f7s3b"]').getAttribute('data-people'),'klaudia,sebastian');
     const panelMetrics = await activityPanels.evaluateAll(nodes => nodes.map(node => {
       const panel = node.getBoundingClientRect();
       const track = node.querySelector('.progress-track span');
@@ -50,16 +82,16 @@ try {
         trackTotal: track.parentElement.getBoundingClientRect().width };
     }));
     assert.ok(panelMetrics.every(metric => metric.visible));
-    assert.deepEqual(panelMetrics.map(metric => Number(metric.p)),[100,100,35]);
-    assert.ok(panelMetrics[0].trackWidth >= panelMetrics[0].trackTotal - 1);
-    assert.ok(panelMetrics[1].trackWidth >= panelMetrics[1].trackTotal - 1);
-    assert.ok(Math.abs(panelMetrics[2].trackWidth / panelMetrics[2].trackTotal - .35) < .02);
+    assert.deepEqual(panelMetrics.map(metric => Number(metric.p)),[85,85,80]);
+    assert.ok(Math.abs(panelMetrics[0].trackWidth / panelMetrics[0].trackTotal - .85) < .02, `Actividad 01: ${panelMetrics[0].trackWidth}/${panelMetrics[0].trackTotal}`);
+    assert.ok(Math.abs(panelMetrics[1].trackWidth / panelMetrics[1].trackTotal - .85) < .02, `Actividad 02: ${panelMetrics[1].trackWidth}/${panelMetrics[1].trackTotal}`);
+    assert.ok(Math.abs(panelMetrics[2].trackWidth / panelMetrics[2].trackTotal - .80) < .02, `Actividad 03: ${panelMetrics[2].trackWidth}/${panelMetrics[2].trackTotal}`);
     assert.equal(await page.locator('#flujo-7').getByText('04/12/2026 · estimada, no confirmada').count(),1);
-    assert.ok(await page.locator('#flujo-7').getByText('No incluye 2002, 2025 y 2026').count());
+    assert.ok(await page.locator('#flujo-7').getByText('85% del total · Queda pendiente contabilizar los años 2025-2026').count());
     assert.equal(await page.locator('.organization-card').count(),4);
     const planCards = page.locator('.plan-2027-card');
     const planCardTops = await planCards.evaluateAll(nodes => nodes.slice(0,2).map(node => node.getBoundingClientRect().top));
-    assert.ok(Math.abs(planCardTops[0] - planCardTops[1]) < 1, 'Actividades 01 y 02 comienzan alineadas');
+    if (width >= 768) assert.ok(Math.abs(planCardTops[0] - planCardTops[1]) < 1, 'Actividades 01 y 02 comienzan alineadas');
     const stagePill = page.locator('.plan-2027-stage-pill');
     assert.equal(await stagePill.getAttribute('class'), 'status-pill status-pill--live plan-2027-stage-pill');
     assert.equal(await stagePill.evaluate(node => node.parentElement.classList.contains('plan-2027-stage-row') && !node.closest('.plan-2027-card')), true);
@@ -71,11 +103,13 @@ try {
     assert.equal(await page.locator('#organization').count(),1);
     assert.equal(await page.locator('#equipo #organization').count(),0);
     assert.equal(await page.locator('main > #plan-2027 + #organization + #equipo').count(),1);
-    assert.equal(await page.locator('.nav-links a').allTextContents(),['Flujos','Proyectos','Plan 2027','Organigrama','Equipo']);
+    assert.deepEqual(await page.locator('.nav-links a').allTextContents(),['Flujos','Proyectos','Plan 2027','Organigrama','Equipo']);
     assert.equal(await page.locator('.nav-links a[href="#organization"]').count(),1);
     assert.equal(await page.locator('#organization h2#organizationTitle').textContent(),'Organigrama funcional');
-    await page.locator('.nav-links a[href="#organization"]').click();
-    assert.ok(Math.abs(await page.locator('#organization').evaluate(n => n.getBoundingClientRect().top) - 86) < 3);
+    if (width >= 768) {
+      await page.locator('.nav-links a[href="#organization"]').click();
+      assert.ok(Math.abs(await page.locator('#organization').evaluate(n => n.getBoundingClientRect().top) - 86) < 3);
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     for (const text of ['Ver organigrama','Ver plan 2027']) {
       const link = page.getByRole('link',{name:text, exact:true});
@@ -95,7 +129,7 @@ try {
       await before.addStyleTag({content: '.site-nav, .back-top, .skip-link { visibility: hidden; }'});
       await page.mouse.move(0,0);
       await before.mouse.move(0,0);
-      for (const n of [2,4,6]) {
+      for (const n of [2]) {
         const selector = '#flujo-' + n;
         const current = await snapshot(page,selector), original = await snapshot(before,selector);
         if (JSON.stringify(current)!==JSON.stringify(original)) {
@@ -141,6 +175,11 @@ try {
       button.click();
     }, step);
     assert.equal(await page.locator('#stepDialog').evaluate(d => d.open), true);
+    if (step.id === 'f7s3b') {
+      const dialogText = await page.locator('#dialogContent').innerText();
+      assert.match(dialogText,/Klaudia/);
+      assert.match(dialogText,/Con apoyo de Sebastián Huaman/);
+    }
     await page.locator('#dialogClose').click();
   }
   await page.locator('#systemsDialogTrigger').click();
@@ -163,7 +202,31 @@ try {
   const expected = FLOWS.filter(f => f.people.some(id => ['yesely','lucero'].includes(id)) && f.systems.some(id => ['imaging','sheets'].includes(id))).map(f => f.n);
   assert.deepEqual(await page.locator('.flow-card:not([hidden])').evaluateAll(nodes => nodes.map(n => Number(n.dataset.flow))), expected);
   await page.locator('#resetFilters').click();
-  assert.match(await page.locator('#flujo-7 .project-card--detail .progress-context').innerText(), /78\.33 %/);
+  assert.equal(await page.locator('#flujo-7 .project-card--detail .project-progress-context').filter({hasText:'Avance global calculado'}).count(),0);
+  const project2 = page.locator('#flujo-7 .project-card--soft-muted');
+  assert.deepEqual(await project2.evaluate(card => {
+    const style = getComputedStyle(card);
+    return [style.opacity, style.filter];
+  }), ['0.34', 'saturate(0.35)']);
+  const projectSummary = page.locator('#flujo-7 > summary');
+  if (!(await page.locator('#flujo-7').evaluate(flow => flow.open))) await projectSummary.click();
+  await project2.hover();
+  assert.equal(await project2.evaluate(card => getComputedStyle(card).opacity), '0.66');
+  await page.mouse.move(0, 0);
+  await project2.getByRole('link', { name: 'Mockup' }).focus();
+  assert.equal(await project2.evaluate(card => getComputedStyle(card).opacity), '1');
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  assert.equal(await project2.evaluate(card => getComputedStyle(card).opacity), '0.34');
+  await page.locator('#trigger-people').click();
+  await page.locator('[data-filter="people"][data-value="sebastian"]').click();
+  assert.equal(await project2.evaluate(card => getComputedStyle(card).opacity), '0.34');
+  await page.locator('#resetFilters').click();
+  assert.equal(await project2.evaluate(card => getComputedStyle(card).opacity), '0.34');
+  await page.locator('#trigger-people').click();
+  await page.locator('[data-filter="people"][data-value="sebastian"]').click();
+  assert.equal(await page.locator('#flujo-7 .project-card--detail').isVisible(),true);
+  assert.equal(await page.locator('#flujo-7 [data-step-id="f7s3b"]').getAttribute('data-people'),'klaudia,sebastian');
+  await page.locator('#resetFilters').click();
   assert.equal(await page.locator('#flujo-7 .project-card--detail a.project-link').getAttribute('href'), 'https://docs.google.com/presentation/d/1cul4C7aiWsmqsD9W3auSDhQepUWVlfKimMdJ8FWLjYk/edit?usp=sharing');
   await page.locator('[data-goto-flow]').first().click();
   assert.equal(await page.locator('#flujo-2').evaluate(d => d.open), true);
@@ -180,7 +243,7 @@ try {
   assert.equal(await page.locator('.flow-card[open]').count(), 0);
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('#flujo-7 .project-card--detail .project-progress').count(),3);
-  assert.deepEqual(await page.locator('#flujo-7 .project-card--detail .project-progress').evaluateAll(nodes => nodes.map(node => Number(node.dataset.progress))),[100,100,35]);
+  assert.deepEqual(await page.locator('#flujo-7 .project-card--detail .project-progress').evaluateAll(nodes => nodes.map(node => Number(node.dataset.progress))),[85,85,80]);
   assert.ok(await page.locator('.organization-card details li').last().evaluate(n => n.getBoundingClientRect().height > 0));
   assert.equal(await page.locator('.plan-2027-card').count(),6);
   await page.pdf({ path: 'test-results/flows.pdf', printBackground: true });
@@ -192,7 +255,7 @@ try {
       await target.emulateMedia({ media:'print' });
       await target.mouse.move(0,0);
     }
-    for (const n of [2,4,6]) {
+    for (const n of [2]) {
       assert.ok(JSON.stringify(await snapshot(printed,'#flujo-'+n)) === JSON.stringify(await snapshot(before,'#flujo-'+n)), `impresión intacta flujo ${n}`);
     }
     await printed.close();

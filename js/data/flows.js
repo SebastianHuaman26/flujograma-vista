@@ -55,7 +55,7 @@ FLOWS.push({
       summary: 'Punto de decisión: responder con el documento o derivar a Secretaría General.',
       detail: 'Punto de decisión: si el documento existe en FileServer se responde directamente; si no, se deriva la búsqueda al Archivo de Secretaría General.',
       inputs: ['Resultado de la búsqueda en FileServer'],
-      outputs: ['Ruta A: envío directo', 'Ruta B: derivación a Secretaría General']
+      outputs: ['Ruta A: Entrega al solicitante y registro de la entrega para trazabilidad', 'Ruta B: derivación a Secretaría General']
     },
     {
       id: 'f1s4', n: 4, title: 'Envío + resguardo del documento', owner: 'adriana',
@@ -276,6 +276,7 @@ FLOWS.push({
   fullName: 'Indexación de Resoluciones SEGEN',
   groupLabel: 'SEGEN · Resoluciones',
   groups: ['segen'],
+  visualModifier: 'soft-muted',
   tone: '#C58A00', toneBg: '#FFF6D9',
   tagline: 'Ingesta quincenal al repositorio ImagingSoft y clasificación de resoluciones en cinco tipos documentales para su recuperación.',
   people: ['martin', 'klaudia'],
@@ -330,6 +331,7 @@ FLOWS.push({
   fullName: 'Digitación de Sílabos · FAMED & FAENF',
   groupLabel: 'Sílabos',
   groups: ['digitacion'],
+  visualModifier: 'soft-muted',
   tone: '#6D3BD1', toneBg: '#F0EBFF',
   tagline: 'Digitación de sílabos de Medicina y Enfermería con una meta diaria compartida, orden descendente por años y control de calidad posterior.',
   people: ['grace', 'yomira', 'klaudia', 'yesely'],
@@ -370,6 +372,7 @@ FLOWS.push({
   fullName: 'Control de Calidad, Traslado y Eliminación Documental',
   groupLabel: 'Calidad',
   groups: ['calidad'],
+  visualModifier: 'soft-muted',
   tone: '#1D4ED8', toneBg: '#E9EFFF',
   tagline: 'Auditoría de sílabos digitados, cotejo con el original, reporte Excel y resguardo digital.',
   people: ['sebastian'],
@@ -441,6 +444,7 @@ FLOWS.push({
   fullName: 'Historias Clínicas · Clínica CREO',
   groupLabel: 'CREO',
   groups: ['historias'],
+  visualModifier: 'soft-muted',
   tone: '#BE185D', toneBg: '#FDECF4',
   tagline: 'Custodia, préstamos, codificación, indexación física y archivo pasivo de historias clínicas con trazabilidad y acceso restringido.',
   people: ['lucero'],
@@ -548,7 +552,7 @@ FLOWS.push({
       outputs: ['Resoluciones ordenadas y clasificadas', 'Años cubiertos: 1976–2024']
     },
     {
-      id: 'f7s3b', n: '3B', title: 'Preparar listados editables de alumnos en Excel', owner: 'klaudia',
+      id: 'f7s3b', n: '3B', title: 'Preparar listados editables de alumnos en Excel', owner: 'klaudia', support: ['sebastian'],
       systems: ['sheets'], time: 'En paralelo', icon: 'fa-table-cells-large',
       summary: 'Listados editables por modalidad y programa para consolidar y comparar la información.',
       detail: 'En paralelo, Klaudia prepara listados editables de alumnos en Excel. El anexo «INGRESOS MEDICINA 2021» muestra pestañas por modalidad y programa: MED INGRESO CARRERA, REINCORPORA INGRESO CARRERA, TRAS EXT-MED INGRE, DOC-MED INGRE, MASTER-MED INGRE, DIPLOMADO-MED INGRE y 2DA ESPEC-MED INGRE.',
@@ -661,7 +665,7 @@ FLOWS.push({
       tone: '#E71230',
       detail: true,
       description: 'Organizar, digitalizar y centralizar las resoluciones académicas de admisión de Medicina, Enfermería, Estomatología y Tecnología Médica (pregrado, posgrado y residentado) mediante Google Drive y una base de datos vinculada, para facilitar la búsqueda, verificación y obtención de documentos en los procesos de titulación.',
-      people: ['yomira', 'grace', 'klaudia'],
+      people: ['yomira', 'grace', 'klaudia', 'sebastian'],
       systems: ['imaging', 'sheets'],
       time: '78.33%',
       timeNote: 'promedio simple de las actividades reportadas',
@@ -672,44 +676,43 @@ FLOWS.push({
       ],
       activityProgress: [
         {
-          percent: 100, kicker: 'Actividad 01 · Ejecutada', title: 'Base de datos de admisiones por distintas modalidades',
+          percent: 85, kicker: 'Actividad 01 · Ejecutada', title: 'Base de datos de admisiones por distintas modalidades',
           note: 'Revisión, clasificación, renombrado, organización, carga documental y elaboración de bases de datos.',
           blocks: [
-            { label: 'Primer bloque', note: '2.076 resoluciones revisadas · recibido 26/10/2026', state: 'done' },
-            { label: 'Segundo bloque', note: '385 resoluciones · completado · recibido 04/11/2026', state: 'done' },
-            { label: 'Tercer bloque', note: '6 resoluciones de 2002 · completado · recibido 18/11/2026', state: 'done' },
-            { label: 'Cobertura declarada', note: '1998–2024 · la fuente anota “No incluye 2002, 2025 y 2026”; también reporta el tercer bloque de 2002.', state: 'history' }
+            { label: 'Primer bloque', note: '2.076 resoluciones revisadas · recibido 26/10/2026', state: 'done', progress: 100 },
+            { label: 'Segundo bloque', note: '385 resoluciones · completado · recibido 04/11/2026', state: 'done', progress: 100 },
+            { label: 'Tercer bloque', note: '6 resoluciones de 2002 · completado · recibido 18/11/2026', state: 'done', progress: 100 },
+            { label: 'Cobertura declarada', note: '1998–2024 · 85% del total · Queda pendiente contabilizar los años 2025-2026', state: 'history' }
           ]
         },
         {
-          percent: 100, kicker: 'Actividad 02 · Ejecutada', title: 'Cronogramas de admisión',
+          percent: 85, kicker: 'Actividad 02 · Ejecutada', title: 'Cronogramas de admisión',
           note: 'Revisión, clasificación, organización, carga documental y elaboración de bases de datos.',
           blocks: [
-            { label: 'Volumen y periodo', note: '1.936 resoluciones · periodo documental 2015–2024', state: 'done' },
+            { label: 'Volumen y periodo', note: '1.936 resoluciones · periodo documental 2015–2024', state: 'done', progress: 100 },
             { label: 'Recepción', note: '04/11/2026', state: 'done' }
           ]
         },
         {
-          id: 'actividad-03-consolidacion', percent: 35, kicker: 'Actividad 03 · En ejecución según el reporte', title: 'Consolidación del listado de alumnos para su comparación con el listado oficial de alumnos',
+          id: 'actividad-03-consolidacion', percent: 80, kicker: 'Actividad 03 · En ejecución según el reporte', title: 'Consolidación del listado de alumnos para su comparación con el listado oficial de alumnos',
           note: 'Consolidación de Excel en curso. El cruce con la base de datos se realizará al finalizar la consolidación.',
           actions: { excelUrl: 'https://drive.google.com/drive/u/2/folders/1Tel4dZ2zFcSjjiIU_9gZ-yObuZjwrgYR' },
           blocks: [
-            { label: 'Volumen', note: '610 resoluciones de alumnos ingresantes', state: 'now' },
+            { label: 'Volumen', note: '610 resoluciones de alumnos ingresantes- Cantidad de registros extraídos aprox + 7000 registros. Queda pendiente contabilizar los años 2025-2026', state: 'now', progress: 85 },
             { label: 'Trabajo en curso', note: 'Revisión, organización, carga documental y elaboración de bases de datos.', state: 'now' },
-            { label: 'Recepción 18/11/2026', note: 'Conglomerado de resoluciones, cartas y cronogramas de 1999–2009', state: 'history' },
+            { label: 'Recepción 18/11/2026', note: 'Conglomerado de resoluciones, cartas y cronogramas de 1999–2024', state: 'history' },
             { label: 'Fecha estimada de término', note: '04/12/2026 · estimada, no confirmada', state: 'history' }
           ]
         }
       ],
       estimatedEnd: '2026-12-04',
-      progressContext: 'Avance global calculado mediante promedio simple de las tres actividades reportadas: (100 % + 100 % + 35 %) / 3 = 78.33 %. No representa ponderaciones documentadas ni un cierre efectivo demostrado. Los porcentajes individuales se muestran por separado.',
       teamWork: {
         label: 'Equipo',
         title: 'Años y frentes asignados',
         items: [
           { icon: 'fa-user-tie', text: 'Yomira · Responsable · 2024–2016 y 2012–2011 · 2.º bloque' },
           { icon: 'fa-user-check', text: 'Grace · Apoyo documental · 1976–2010 y 2013–2015 · cronogramas' },
-          { icon: 'fa-table-cells-large', text: 'Klaudia · Base de datos · listados editables en Excel' }
+          { icon: 'fa-table-cells-large', text: 'Klaudia y Sebastián · Base de datos · listados editables en Excel' }
         ]
       },
       stepIds: ['f7s1', 'f7s2', 'f7s3', 'f7s4', 'f7s5', 'f7s6', 'f7s7', 'f7s8', 'f7s9', 'f7s10'],
@@ -717,7 +720,7 @@ FLOWS.push({
         kicker: 'En paralelo · Klaudia',
         stepId: 'f7s3b',
         join: 'Se integra en el paso 06',
-        note: 'Klaudia prepara listados editables de alumnos en Excel, con pestañas por modalidad y programa, mientras Yomira y Grace revisan y clasifican las resoluciones por años distintos. La consolidación del paso 06 reúne ambos trabajos.'
+        note: 'Klaudia y Sebastián preparan listados editables de alumnos en Excel, con pestañas por modalidad y programa, mientras Yomira y Grace revisan y clasifican las resoluciones por años distintos. La consolidación del paso 06 reúne ambos trabajos.'
       },
       extra: {
         kicker: 'Historial · línea adicional',
@@ -763,7 +766,7 @@ FLOWS.push({
           { icon: 'fa-calendar-days', text: 'Iniciar segunda tarea y completar su base' }
         ]
       },
-      foot: 'Avance global calculado por promedio simple: 78.33 % · actividades reportadas: 100 %, 100 % y 35 %; término 04/12/2026 estimado, no confirmado',
+      footStatus: 'Pendiente',
       footIcon: 'fa-chart-simple',
       link: {
         label: 'Ver presentación',
@@ -773,6 +776,7 @@ FLOWS.push({
     {
       name: 'Sistema de Búsqueda · Secretaría General',
       tag: 'Proyecto 02',
+      visualModifier: 'soft-muted',
       status: 'Despliegue',
       icon: 'fa-window-restore',
       tone: '#9A6500',
@@ -794,10 +798,7 @@ FLOWS.push({
         url: './mockups/buscador-secretaria-general-mockup.html'
       }
     }
-  ],
-  footer: {
-    text: 'Proyecto 01: avance global calculado de 78.33 % mediante promedio simple de las actividades reportadas; sin fecha exacta de cierre ni cantidades finales por etapa informadas. Proyecto 02: pendiente por revisión.'
-  }
+  ]
 });
 
 export { PROCESS_OPTIONS, FLOWS, FAENF_SILABOS_LANE };
