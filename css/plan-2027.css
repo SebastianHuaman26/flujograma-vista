@@ -1,9 +1,22 @@
 .plan-2027-section { padding-top: 46px; scroll-margin-top: 90px; }
-.plan-2027-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.plan-2027-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
 .plan-2027-stage-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 8px; }
 .plan-2027-stage-pill { justify-self: start; min-height: 28px; padding: 6px 12px; border-radius: 8px; background: #F8B800; color: #171914; font-size: 11px; font-weight: 700; line-height: 1.2; }
 .plan-2027-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(23,25,20,.03); }
-.plan-2027-card h3 { font-size: 16px; line-height: 1.45; margin-top: 10px; overflow-wrap: anywhere; }
+.plan-2027-toggle { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.plan-2027-toggle > span { min-width: 0; }
+.plan-2027-toggle .section-eyebrow { display: block; }
+.plan-2027-title { display: block; margin-top: 10px; font-size: 16px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.plan-2027-toggle > i { flex: 0 0 auto; margin-top: 5px; color: var(--muted); transition: transform .16s ease; }
+.plan-2027-toggle[aria-expanded="false"] > i { transform: rotate(-90deg); }
+.plan-2027-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.plan-2027-content { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .28s ease, opacity .22s ease, margin-top .28s ease; opacity: 1; }
+.plan-2027-content[inert] { grid-template-rows: 0fr; opacity: 0; margin-top: 0; }
+.plan-2027-content > * { min-height: 0; overflow: hidden; }
+.plan-2027-card:not(.is-expanded) .plan-2027-content > * { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .plan-2027-content, .plan-2027-toggle > i { transition: none; }
+}
 .plan-2027-card dl { margin: 16px 0; font-size: 12px; line-height: 1.6; }
 .plan-2027-card dl > div { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .plan-2027-card dt { font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }

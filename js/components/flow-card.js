@@ -4,21 +4,23 @@ import { renderTrack, renderBranches, renderCoverage } from './step-card.js';
 import { avatar, personMini, sysIcon, statusClass } from './visuals.js';
 import { pad2, esc } from '../utils/helpers.js';
 
+function renderFlowSteps(flow) {
+  let html = renderTrack(flow.mainSteps || (flow.steps || []).map(step => step.id));
+  if (flow.branches) html += renderBranches(flow);
+  if (flow.coverage) html += renderCoverage(flow);
+  return html;
+}
+
 function renderBodySection(flow, section) {
   if (section.card) {
     return `<div class="flow-body-inner">
       ${renderUnitCard(section.card)}
     </div>`;
   }
-  let inner;
-  if (section.steps) {
-    inner = renderTrack(section.steps, { owner: section.owner, renumber: section.renumber });
-  } else {
-    inner = renderTrack(flow.mainSteps || (flow.steps || []).map(step => step.id));
-    if (flow.branches) inner += renderBranches(flow);
-    if (flow.coverage) inner += renderCoverage(flow);
-  }
-  const total = section.steps ? section.steps.length : (flow.mainSteps || flow.steps || []).length;
+  const inner = section.steps
+    ? renderTrack(section.steps, { owner: section.owner, renumber: section.renumber })
+    : renderFlowSteps(flow);
+  const total = section.steps?.length ?? (flow.mainSteps || flow.steps || []).length;
   const head = section.title ? `<div class="flow-section-head">
       <span class="flow-section-title">${esc(section.title)}</span>
       ${section.period ? `<span class="flow-section-title">${esc(section.period)}</span>` : ''}
@@ -39,10 +41,7 @@ function renderFlowBody(flow) {
   if (flow.kind === 'digitacion') return renderDigitacion(flow);
   if (flow.kind === 'projects') return renderProjects(flow);
   if (flow.bodySections) return flow.bodySections.map(section => renderBodySection(flow, section)).join('');
-  let html = renderTrack(flow.mainSteps || (flow.steps || []).map(step => step.id));
-  if (flow.branches) html += renderBranches(flow);
-  if (flow.coverage) html += renderCoverage(flow);
-  return html;
+  return renderFlowSteps(flow);
 }
 
 function renderFlow(flow) {

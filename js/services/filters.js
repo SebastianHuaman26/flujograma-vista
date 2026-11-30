@@ -9,7 +9,8 @@ import { esc } from '../utils/helpers.js';
 const state = {
   process: 'all',
   people: new Set(),
-  systems: new Set()
+  systems: new Set(),
+  flowStatus: 'none'
 };
 
 function hasActiveFilters() {
@@ -22,6 +23,9 @@ function hasEntityFilters() {
 
 function filteredFlows() {
   return FLOWS.filter(flow => {
+    if (state.flowStatus === 'none') return false;
+    if (state.flowStatus === 'live' && flow.statusTone !== 'live') return false;
+    if (state.flowStatus === 'inactive' && flow.statusTone === 'live') return false;
     if (state.process !== 'all' && !flow.groups.includes(state.process)) return false;
     if (state.people.size && !flow.people.some(id => state.people.has(id))) return false;
     if (state.systems.size && !flow.systems.some(id => state.systems.has(id))) return false;
@@ -215,10 +219,18 @@ function applyFilters() {
     link.hidden = !visibleIds.has(Number(link.dataset.flowLink));
   });
 
-  $('#emptyState').hidden = visible.length !== 0;
+  $('#emptyState').hidden = visible.length !== 0 || state.flowStatus === 'none';
+
+  $$('[data-flow-status]').forEach(button => {
+    const selected = button.dataset.flowStatus === state.flowStatus;
+    button.setAttribute('aria-pressed', String(selected));
+    button.classList.toggle('is-active', selected);
+  });
 
   $('#indexCount').textContent = `${visible.length}/${TOTAL_FLOWS}`;
-  $('#resultsNote').innerHTML = `<strong>${visible.length}</strong> de ${TOTAL_FLOWS} procesos visibles`;
+  $('#resultsNote').innerHTML = state.flowStatus === 'none'
+    ? 'Selecciona <strong>Flujos activos</strong> o <strong>Flujos inactivos</strong> para ver los procesos.'
+    : `<strong>${visible.length}</strong> de ${TOTAL_FLOWS} procesos visibles`;
   $('#printFilterNote').textContent = printFilterSummary(visible.length);
   $('#filterResult').classList.toggle('is-filtered', hasEntityFilters());
 
@@ -364,6 +376,13 @@ function setupFilterEvents() {
   $('#emptyReset').addEventListener('click', () => {
     clearFilters();
     $('#resultsNote').focus({ preventScroll: true });
+  });
+
+  $$('[data-flow-status]').forEach(button => {
+    button.addEventListener('click', () => {
+      state.flowStatus = state.flowStatus === button.dataset.flowStatus ? 'all' : button.dataset.flowStatus;
+      applyFilters();
+    });
   });
 }
 

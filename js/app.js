@@ -7,6 +7,7 @@ import { FLOWS } from './data/flows.js';
 import { renderProcessMenu, renderPeopleMenu, renderSystemsMenu, applyFilters, setupFilterEvents } from './services/filters.js';
 import { renderIndex, setActiveFlow, setupFlowEvents, setupObserver, setupTrackNav, setupChrome } from './services/navigation.js';
 import { setupPrint } from './services/print.js';
+import { setupHolidayEffect } from './services/holiday.js';
 import { $ } from './utils/dom.js';
 
 function init() {
@@ -28,6 +29,7 @@ function init() {
   setupTrackNav();
   setupChrome();
   setupPrint();
+  setupHolidayEffect();
 
   applyFilters();
   setActiveFlow(1);

@@ -325,6 +325,7 @@
       color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; transition: .16s ease;
     }
     .tool-btn:hover { color: var(--ink); border-color: var(--line-strong); background: #FCFBF7; }
+    .tool-btn.is-active { color: var(--ink); border-color: var(--gold); background: var(--gold-soft); }
     .tool-btn i { font-size: 10px; }
     .workspace { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }
     .sidebar { position: sticky; top: 94px; display: flex; flex-direction: column; gap: 12px; }
