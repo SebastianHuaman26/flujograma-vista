@@ -30,14 +30,20 @@
       </a>
       <div class="nav-links">
         <a href="#flujos">Flujos</a>
-        <a href="#flujo-7">Proyectos</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#digitalizacion-enfermeria">Digitalización</a>
         <a href="#plan-2027">Plan 2027</a>
+        <a href="#gantt">Gantt</a>
         <a href="#organization">Organigrama</a>
         <a href="#equipo">Equipo</a>
       </div>
       <div class="nav-actions">
-        <button type="button" class="nav-print holiday-toggle" id="holidayToggle" aria-pressed="false" aria-label="Activar efecto navideño" title="Efecto navideño"><i class="fa-solid fa-snowflake" aria-hidden="true"></i><span>Navidad</span></button>
+        <button type="button" class="nav-print holiday-toggle" id="holidayToggle" aria-controls="holidayLayer" aria-pressed="false" aria-label="Activar nieve en el encabezado" title="Efecto navideño" disabled><i class="fa-solid fa-snowflake" aria-hidden="true"></i><span>Navidad</span></button>
         <a href="#filtros" class="nav-filter-mobile"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrar</a>
+        <div class="nav-schedule-mobile">
+          <a href="#digitalizacion-enfermeria" class="nav-filter-mobile nursing-nav-mobile" aria-label="Digitalización"><span aria-hidden="true">Dig.</span><span aria-hidden="true">Digitalización</span></a>
+          <a href="#gantt" class="nav-filter-mobile gantt-nav-mobile">Gantt</a>
+        </div>
         <button type="button" class="nav-print" id="printBtn" title="Imprimir o guardar como PDF">
           <i class="fa-regular fa-file-pdf" aria-hidden="true"></i><span>Exportar</span>
         </button>
@@ -48,6 +54,7 @@
   <div class="hero">
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container hero-inner">
+      <div id="holidayLayer" class="hero-snow" aria-hidden="true" hidden></div>
       <div class="hero-layout">
         <div class="hero-copy">
           <div class="hero-eyebrow">
@@ -60,7 +67,7 @@
           <p class="hero-sub">Gestión Operativa, Tiempos de Entrega y Roles de Personal</p>
           <p class="hero-desc">Una vista única para entender cómo se mueve el documento: quién hace qué, con qué sistema, en cuánto tiempo y cómo se conectan los flujos físicos y digitales del archivo.</p>
           <div class="hero-meta">
-            <span class="meta-pill"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> <span id="metaFlowCount">7</span> flujos</span>
+            <span class="meta-pill"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> <span id="metaFlowCount">6</span> flujos</span>
             <span class="meta-pill"><i class="fa-solid fa-users" aria-hidden="true"></i> <span id="metaTeamCount">7</span> colaboradores + supervisión</span>
             <span class="meta-pill"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Actualizado · nov 2026</span>
           </div>
@@ -94,7 +101,7 @@
               <circle cx="140" cy="140" r="70" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1"/>
             </svg>
             <div class="orbit-center">
-              <span class="orbit-num" id="orbitFlowCount">07</span>
+              <span class="orbit-num" id="orbitFlowCount">06</span>
               <span class="orbit-label">flujos mapeados</span>
               <span class="orbit-sub" id="orbitSubline">3 sistemas · 2 proyectos</span>
             </div>
@@ -152,7 +159,7 @@
           </div>
         </a>
 
-        <a href="#flujo-7" class="kpi-card" data-flujo-style="5">
+        <a href="#proyectos" class="kpi-card" data-flujo-style="5">
           <div class="kpi-top">
             <span class="kpi-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
             <span class="kpi-label">Proyectos activos</span>
@@ -219,7 +226,7 @@
       <div class="filter-foot">
         <div class="active-chips" id="activeChips"></div>
         <div class="filter-result" id="filterResult">
-          <span id="resultsNote" tabindex="-1" aria-live="polite"><strong>7</strong> de 7 procesos visibles</span>
+          <span id="resultsNote" tabindex="-1" aria-live="polite">Selecciona <strong>Flujos activos</strong> o <strong>Flujos inactivos</strong> para ver los procesos.</span>
           <span class="dim-note"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> pasos atenuados = sin coincidencia</span>
         </div>
       </div>
@@ -229,7 +236,7 @@
   <section class="container flows-section" id="flujos" aria-labelledby="flowsTitle">
     <div class="section-head">
       <div>
-        <span class="section-eyebrow">Mapa operativo · <span id="flowsEyebrowCount">7</span> flujos</span>
+        <span class="section-eyebrow">Mapa operativo · <span id="flowsEyebrowCount">6</span> flujos</span>
         <h2 id="flowsTitle">Flujos de trabajo</h2>
         <p>Abre cada proceso, recorre los pasos y haz clic en una tarjeta para ver responsable, sistemas, tiempos y entregables.</p>
       </div>
@@ -248,7 +255,7 @@
         <div class="flow-index">
           <div class="index-head">
             <span class="index-title">Índice de procesos</span>
-            <span class="index-count" id="indexCount">7/7</span>
+            <span class="index-count" id="indexCount">0/6</span>
           </div>
           <nav class="index-list" id="flowIndexList" aria-label="Ir a un flujo"></nav>
         </div>
@@ -257,7 +264,6 @@
           <div class="legend-list">
             <div class="legend-row"><i class="fa-solid fa-circle" data-flujo-style="6" aria-hidden="true"></i><span><b>Operativo</b> · flujo vigente</span></div>
             <div class="legend-row"><i class="fa-solid fa-rotate" data-flujo-style="7" aria-hidden="true"></i><span><b>Quincenal</b> · lote SEGEN</span></div>
-            <div class="legend-row"><i class="fa-solid fa-diagram-project" data-flujo-style="8" aria-hidden="true"></i><span><b>Proyecto</b> · cierre por fases</span></div>
             <div class="legend-row"><i class="fa-solid fa-link" data-flujo-style="9" aria-hidden="true"></i><span><b>Enlace</b> · cruce entre flujos</span></div>
           </div>
           <p class="legend-conn"><strong>Conexión clave</strong><br>Flujos 2 ↔ 5: gestión física, destrucción y recojo de material entre Archivo Central y FAMED.</p>
@@ -277,7 +283,37 @@
     </div>
   </section>
 
-  <section class="container plan-2027-section" id="plan-2027" aria-labelledby="plan2027Title"></section>
+  <section class="container projects-section" id="proyectos" aria-labelledby="projectsTitle">
+    <div class="section-head section-head--document-link">
+      <div>
+        <span class="section-eyebrow">Proyectos especiales</span>
+        <h2 id="projectsTitle">Proyecto de Organización y Digitalización de Resoluciones Académicas para la Gestión de Titulación</h2>
+      </div>
+      <a class="project-link" href="https://drive.google.com/drive/folders/1F02nLszdxo_9on4qd1runcsf5Ttxev1d?usp=drive_link" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-folder-open" aria-hidden="true"></i> PROYECTO <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section class="container nursing-section" id="digitalizacion-enfermeria" aria-labelledby="nursingTitle">
+    <div class="section-head section-head--document-link">
+      <div>
+        <span class="section-eyebrow">Gestión documental · Enfermería</span>
+        <h2 id="nursingTitle">Digitalización de Expedientes Pregrado - Posgrado (Enfermería)</h2>
+        <p>Seguimiento de la digitalización de expedientes académicos, inventarios documentales, producción mensual y carga pendiente de pregrado y posgrado de Enfermería.</p>
+      </div>
+      <a class="project-link" href="https://docs.google.com/spreadsheets/d/1pyWyFRFygJUt8ETeD8WO58t4b2XT2qsG/edit?usp=drive_link&amp;ouid=113476078554077449725&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-excel" aria-hidden="true"></i> CONSOLIDADO CAJAS <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+    <div class="project-dashboard nursing-dashboard" aria-busy="true"><p role="status">Cargando datos de digitalización…</p></div>
+  </section>
+
+  <section class="container plan-2027-section" id="plan-2027" aria-labelledby="plan2027Title" aria-busy="true">
+    <div class="section-head"><div><span class="section-eyebrow">Programación del Archivo</span><h2 id="plan2027Title">Plan de Trabajo Diciembre 2026-2027</h2></div></div>
+    <p role="status">Cargando el plan de trabajo…</p>
+  </section>
+
+  <section class="container gantt-section" id="gantt" aria-labelledby="ganttTitle" aria-busy="true">
+    <div class="section-head"><div><span class="section-eyebrow">Planificación y seguimiento</span><h2 id="ganttTitle">Diagrama de Gantt — Ejecución y planificación 2026-2027</h2></div></div>
+    <p role="status">Cargando el cronograma…</p>
+  </section>
 
   <section class="container organization-section" id="organization" aria-labelledby="organizationTitle"></section>
 
@@ -397,9 +433,9 @@
           </div>
         </div>
         <div class="system-flows">
-          <span class="system-flows-label">Flujos vinculados</span>
+          <span class="system-flows-label">Flujos y proyectos vinculados</span>
           <button type="button" class="system-flow-link" data-goto-flow="1" aria-label="Ir al Flujo 01">01</button>
-          <button type="button" class="system-flow-link" data-goto-flow="7" aria-label="Ir al Flujo 07">07</button>
+          <a href="#proyectos" class="system-flow-link" data-close-dialog>Proyectos</a>
         </div>
       </section>
 
@@ -430,12 +466,12 @@
           </div>
         </div>
         <div class="system-flows">
-          <span class="system-flows-label">Flujos vinculados</span>
+          <span class="system-flows-label">Flujos y proyectos vinculados</span>
           <button type="button" class="system-flow-link" data-goto-flow="2" aria-label="Ir al Flujo 02">02</button>
           <button type="button" class="system-flow-link" data-goto-flow="3" aria-label="Ir al Flujo 03">03</button>
           <button type="button" class="system-flow-link" data-goto-flow="4" aria-label="Ir al Flujo 04">04</button>
           <button type="button" class="system-flow-link" data-goto-flow="5" aria-label="Ir al Flujo 05">05</button>
-          <button type="button" class="system-flow-link" data-goto-flow="7" aria-label="Ir al Flujo 07">07</button>
+          <a href="#proyectos" class="system-flow-link" data-close-dialog>Proyectos</a>
         </div>
       </section>
 
@@ -464,13 +500,13 @@
           </div>
         </div>
         <div class="system-flows">
-          <span class="system-flows-label">Flujos vinculados</span>
+          <span class="system-flows-label">Flujos y proyectos vinculados</span>
           <button type="button" class="system-flow-link" data-goto-flow="1" aria-label="Ir al Flujo 01">01</button>
           <button type="button" class="system-flow-link" data-goto-flow="2" aria-label="Ir al Flujo 02">02</button>
           <button type="button" class="system-flow-link" data-goto-flow="4" aria-label="Ir al Flujo 04">04</button>
           <button type="button" class="system-flow-link" data-goto-flow="5" aria-label="Ir al Flujo 05">05</button>
           <button type="button" class="system-flow-link" data-goto-flow="6" aria-label="Ir al Flujo 06">06</button>
-          <button type="button" class="system-flow-link" data-goto-flow="7" aria-label="Ir al Flujo 07">07</button>
+          <a href="#proyectos" class="system-flow-link" data-close-dialog>Proyectos</a>
         </div>
       </section>
     </div>

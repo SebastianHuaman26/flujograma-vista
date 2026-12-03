@@ -1,6 +1,6 @@
 import { avatar, sysIcon, systemChips } from './visuals.js';
 import { STEP_MAP } from '../data/catalog.js';
-import { FLOWS } from '../data/flows.js';
+import { FLOWS, SPECIAL_PROJECTS } from '../data/flows.js';
 import { PEOPLE } from '../data/people.js';
 import { $ } from '../utils/dom.js';
 import { pad2, esc } from '../utils/helpers.js';
@@ -30,7 +30,9 @@ function openStep(id, ownerOverride, nOverride) {
   const step = STEP_MAP[id];
   if (!step) return;
   const flow = FLOWS.find(item => item.n === step.flowId);
-  if (!flow) return;
+  const project = SPECIAL_PROJECTS.projects[0];
+  const context = flow ? `Flujo ${pad2(flow.n)}` : project.tag;
+  const contextTitle = flow ? flow.fullName : project.name;
   const ownerId = ownerOverride && PEOPLE[ownerOverride] ? ownerOverride : step.owner;
   const stepNumber = Number(nOverride) > 0 ? Number(nOverride) : step.n;
   const p = PEOPLE[ownerId];
@@ -75,9 +77,9 @@ function openStep(id, ownerOverride, nOverride) {
 
   $('#dialogContent').innerHTML = `
     <div class="dialog-top" style="--tone:${tone}">
-      <span class="dialog-kicker">Flujo ${pad2(flow.n)} · Paso ${pad2(stepNumber)} · ${typeLabel}</span>
+      <span class="dialog-kicker">${esc(context)} · Paso ${pad2(stepNumber)} · ${typeLabel}</span>
       <h3 class="dialog-title" id="dialogTitle">${esc(step.title)}</h3>
-      <p class="dialog-flow">${esc(flow.fullName)} · ${esc(flow.groupLabel)}</p>
+      <p class="dialog-flow">${esc(contextTitle)}${flow ? ` · ${esc(flow.groupLabel)}` : ''}</p>
     </div>
     <div class="dialog-body">
       <p class="dialog-desc">${esc(step.detail)}</p>
@@ -104,7 +106,7 @@ function openStep(id, ownerOverride, nOverride) {
       ${linkCallout}
       ${noticeCallout}
       <div class="dialog-actions">
-        <span class="dialog-hint">Flujo ${pad2(flow.n)} · ${esc(flow.fullName)}</span>
+        <span class="dialog-hint">${esc(context)} · ${esc(contextTitle)}</span>
         ${cta}
       </div>
     </div>`;

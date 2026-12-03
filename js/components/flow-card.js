@@ -1,5 +1,4 @@
 import { renderUnitCard, renderDigitacion } from './digitacion.js';
-import { renderProjects } from './project-card.js';
 import { renderTrack, renderBranches, renderCoverage } from './step-card.js';
 import { avatar, personMini, sysIcon, statusClass } from './visuals.js';
 import { pad2, esc } from '../utils/helpers.js';
@@ -39,7 +38,6 @@ function renderBodySection(flow, section) {
 
 function renderFlowBody(flow) {
   if (flow.kind === 'digitacion') return renderDigitacion(flow);
-  if (flow.kind === 'projects') return renderProjects(flow);
   if (flow.bodySections) return flow.bodySections.map(section => renderBodySection(flow, section)).join('');
   return renderFlowSteps(flow);
 }
@@ -48,9 +46,7 @@ function renderFlow(flow) {
   const visualModifier = flow.visualModifier === 'soft-muted' ? ' flow-card--soft-muted' : '';
   const countLabel = flow.kind === 'digitacion'
     ? `${flow.lanes.length} líneas`
-    : flow.kind === 'projects'
-      ? `${flow.projects.length} proyectos`
-      : `${flow.steps.length} pasos`;
+    : `${flow.steps.length} pasos`;
   const systems = flow.systems.map(id => sysIcon(id, true)).join('');
   const footer = flow.footer
     ? `<div class="flow-footer">

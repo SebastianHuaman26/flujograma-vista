@@ -1,13 +1,12 @@
 
 const PROCESS_OPTIONS = [
-  { value: 'all', label: 'Todos los procesos', hint: 'Mapa completo · 7 flujos' },
+  { value: 'all', label: 'Todos los procesos' },
   { value: 'solicitudes', label: 'Atención de Solicitudes', hint: 'Flujo 1 · Martín y Adriana', color: '#E71230' },
   { value: 'escaneo', label: 'Escaneo e indexación', hint: 'Flujo 2 · Adriana y Yesely', color: '#0F766E' },
   { value: 'segen', label: 'SEGEN · Resoluciones', hint: 'Flujo 3 · Martín y Klaudia', color: '#C58A00' },
   { value: 'digitacion', label: 'Digitación Sílabos', hint: 'Flujo 4 · FAMED y FAENF', color: '#6D3BD1' },
   { value: 'calidad', label: 'Control de Calidad', hint: 'Flujo 5 · Sebastián', color: '#1D4ED8' },
-  { value: 'historias', label: 'Historias Clínicas (CREO)', hint: 'Flujo 6 · Lucero', color: '#BE185D' },
-  { value: 'proyectos', label: 'Proyectos Temporales', hint: 'Flujo 7 · Resoluciones y buscador SG', color: '#171914' }
+  { value: 'historias', label: 'Historias Clínicas (CREO)', hint: 'Flujo 6 · Lucero', color: '#BE185D' }
 ];
 
 const FLOWS = [];
@@ -452,6 +451,7 @@ FLOWS.push({
   duration: 'Gestión permanente',
   frequency: 'A demanda',
   status: 'Operativo', statusTone: 'live',
+  flowStatus: 'inactive',
   privacy: true,
   steps: [
     {
@@ -501,22 +501,16 @@ FLOWS.push({
 });
 
 /* ============================================================
-   FLUJO 7 · Proyectos especiales
+   PROYECTOS ESPECIALES
    ============================================================ */
-FLOWS.push({
-  n: 7,
+const SPECIAL_PROJECTS = {
   shortName: 'Proyectos especiales',
-  fullName: 'Proyectos Especiales',
-  groupLabel: 'Proyectos',
-  groups: ['proyectos'],
-  tone: '#171914', toneBg: '#EDE9DF',
   tagline: 'Resoluciones Académicas: Proyecto 01 con avance global calculado de 78.33 %. Proyecto 02: despliegue del sistema de búsqueda para Secretaría General.',
   people: ['grace', 'yomira', 'klaudia', 'sebastian'],
   systems: ['fileserver', 'imaging', 'sheets'],
   duration: '1 finalizado · 1 en despliegue',
   frequency: 'Por fases',
-  status: 'Proyecto 01 finalizado · Proyecto 02 en despliegue', statusTone: 'gold',
-  kind: 'projects',
+  status: 'Proyecto 01 finalizado · Proyecto 02 en despliegue', statusTone: 'live',
   steps: [
     {
       id: 'f7s1', n: 1, title: 'Coordinar el proyecto y distribuir el trabajo', owner: 'yomira',
@@ -799,6 +793,6 @@ FLOWS.push({
       }
     }
   ]
-});
+};
 
-export { PROCESS_OPTIONS, FLOWS, FAENF_SILABOS_LANE };
+export { PROCESS_OPTIONS, FLOWS, FAENF_SILABOS_LANE, SPECIAL_PROJECTS };

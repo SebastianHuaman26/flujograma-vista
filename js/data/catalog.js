@@ -1,4 +1,4 @@
-import { FLOWS } from './flows.js';
+import { FLOWS, SPECIAL_PROJECTS } from './flows.js';
 import { PEOPLE } from './people.js';
 import { SYSTEMS } from './systems.js';
 
@@ -6,6 +6,7 @@ const STEP_MAP = {};
 FLOWS.forEach(flow => (flow.steps || []).forEach(step => {
   STEP_MAP[step.id] = Object.assign({}, step, { flowId: flow.n });
 }));
+SPECIAL_PROJECTS.steps.forEach(step => { STEP_MAP[step.id] = step; });
 
 const TOTAL_FLOWS = FLOWS.length;
 const COLLABORATORS = Object.keys(PEOPLE).filter(id => !PEOPLE[id].lead);

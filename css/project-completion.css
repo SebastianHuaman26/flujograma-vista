@@ -1,3 +1,6 @@
 /* Antecedentes del Proyecto 01: mantener legibles las notas extensas. */
-#flujo-7 .project-card--detail .progress-blocks { flex: 1 1 260px; min-width: 0; }
-#flujo-7 .project-card--detail .progress-block { min-width: 0; overflow-wrap: anywhere; }
+#proyectos .project-card--detail .progress-blocks { flex: 1 1 260px; min-width: 0; }
+#proyectos .project-card--detail .progress-block { min-width: 0; overflow-wrap: anywhere; }
+@media print {
+  .container.projects-section { padding-top: 20px; }
+}

@@ -48,14 +48,16 @@ function setActiveFlow(n) {
 
 const NAV_SECTIONS = [
   ['flujos', '#flujos'],
-  ['flujo-7', '#flujo-7'],
+  ['proyectos', '#proyectos'],
+  ['digitalizacion-enfermeria', '#digitalizacion-enfermeria'],
   ['plan-2027', '#plan-2027'],
+  ['gantt', '#gantt'],
   ['organization', '#organization'],
   ['equipo', '#equipo']
 ];
 
 function setActiveNav(id) {
-  $$('.nav-links a[href^="#"]').forEach(link => {
+  $$('.nav-links a[href^="#"], .nav-schedule-mobile a').forEach(link => {
     const active = link.getAttribute('href') === `#${id}`;
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'location');
@@ -74,13 +76,15 @@ function focusAfterScroll(node) {
 }
 
 function setupFlowEvents() {
-  $('#flowsList').addEventListener('click', event => {
+  const handleStepClick = event => {
     const step = event.target.closest('[data-step-id]');
     if (step) {
       event.preventDefault();
       openStep(step.dataset.stepId, step.dataset.owner, step.dataset.n);
     }
-  });
+  };
+  $('#flowsList').addEventListener('click', handleStepClick);
+  $('#proyectos').addEventListener('click', handleStepClick);
 
   // Listener separado del de filtros: gestiona navegación, modal y anclas del mapa.
   document.addEventListener('click', event => {
@@ -94,7 +98,7 @@ function setupFlowEvents() {
 
     const closeButton = event.target.closest('[data-close-dialog]');
     if (closeButton) {
-      event.preventDefault();
+      if (!closeButton.matches('a[href]')) event.preventDefault();
       closeDialog();
       return;
     }
@@ -147,7 +151,7 @@ function setupObserver() {
   let scheduled = false;
   const syncActiveNav = () => {
     scheduled = false;
-    const priority = ['equipo', 'organization', 'plan-2027', 'flujo-7', 'flujos'];
+    const priority = ['equipo', 'organization', 'gantt', 'plan-2027', 'digitalizacion-enfermeria', 'proyectos', 'flujos'];
     const selected = priority.find(id => activeSections.has(id));
     if (selected) setActiveNav(selected);
   };
@@ -180,7 +184,7 @@ function setupObserver() {
   };
   window.addEventListener('hashchange', syncFromHash);
   window.addEventListener('popstate', syncFromHash);
-  $$('.nav-links a').forEach(link => link.addEventListener('click', () => {
+  $$('.nav-links a, .nav-schedule-mobile a').forEach(link => link.addEventListener('click', () => {
     const id = link.hash.slice(1);
     setActiveNav(id);
   }));

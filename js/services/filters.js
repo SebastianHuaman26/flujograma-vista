@@ -23,9 +23,8 @@ function hasEntityFilters() {
 
 function filteredFlows() {
   return FLOWS.filter(flow => {
-    if (state.flowStatus === 'none') return false;
-    if (state.flowStatus === 'live' && flow.statusTone !== 'live') return false;
-    if (state.flowStatus === 'inactive' && flow.statusTone === 'live') return false;
+    const flowStatus = flow.flowStatus ?? (flow.statusTone === 'live' ? 'live' : 'inactive');
+    if (state.flowStatus !== 'all' && state.flowStatus !== flowStatus) return false;
     if (state.process !== 'all' && !flow.groups.includes(state.process)) return false;
     if (state.people.size && !flow.people.some(id => state.people.has(id))) return false;
     if (state.systems.size && !flow.systems.some(id => state.systems.has(id))) return false;
@@ -168,30 +167,21 @@ function dimMatchables() {
   });
 }
 
-function filterFlow07Projects() {
-  const flow = $('#flujo-7');
-  if (!flow) return;
-  const cards = $$('.project-card', flow);
-  const peopleFilterActive = state.people.size > 0;
-  let visibleCount = 0;
-  cards.forEach(card => {
+function filterProjectsByPerson() {
+  $$('#proyectos .project-card').forEach(card => {
     const people = (card.dataset.people || '').split(',').filter(Boolean);
-    const show = !peopleFilterActive || people.some(id => state.people.has(id));
-    card.hidden = !show;
-    if (show) {
-      visibleCount++;
-      card.classList.remove('is-muted');
-    }
+    card.hidden = state.people.size > 0 && !people.some(id => state.people.has(id));
+    if (!card.hidden) card.classList.remove('is-muted');
   });
-  const count = $('.flow-count', flow);
-  if (count) count.textContent = `${peopleFilterActive ? visibleCount : cards.length} proyectos`;
 }
 
 function printFilterSummary(visibleCount) {
-  if (!hasActiveFilters()) {
+  if (state.flowStatus === 'all' && !hasActiveFilters()) {
     return `Mapa completo · ${TOTAL_FLOWS} flujos · sin filtros aplicados`;
   }
   const parts = [];
+  if (state.flowStatus === 'live') parts.push('Flujos activos');
+  if (state.flowStatus === 'inactive') parts.push('Flujos inactivos');
   if (state.process !== 'all') parts.push(`Proceso: ${selectedProcess().label}`);
   if (state.people.size) {
     const names = Array.from(state.people).map(id => (PEOPLE[id] ? PEOPLE[id].name : '')).filter(Boolean);
@@ -201,7 +191,8 @@ function printFilterSummary(visibleCount) {
     const names = Array.from(state.systems).map(id => (SYSTEMS[id] ? SYSTEMS[id].name : '')).filter(Boolean);
     if (names.length) parts.push(`Sistemas: ${names.join(', ')}`);
   }
-  return `Filtros aplicados: ${parts.join(' · ')} · ${visibleCount} de ${TOTAL_FLOWS} flujos visibles`;
+  const count = `${visibleCount} de ${TOTAL_FLOWS} flujos visibles`;
+  return parts.length ? `Filtros aplicados: ${parts.join(' · ')} · ${count}` : count;
 }
 
 function applyFilters() {
@@ -235,7 +226,7 @@ function applyFilters() {
   $('#filterResult').classList.toggle('is-filtered', hasEntityFilters());
 
   dimMatchables();
-  filterFlow07Projects();
+  filterProjectsByPerson();
   renderChips();
   syncFilterUI();
 }

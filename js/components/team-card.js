@@ -1,6 +1,6 @@
 import { avatar, sysIcon } from './visuals.js';
 import { TOTAL_FLOWS, COLLABORATORS, DIGITADORES, TOTAL_SYSTEMS } from '../data/catalog.js';
-import { FLOWS } from '../data/flows.js';
+import { FLOWS, SPECIAL_PROJECTS } from '../data/flows.js';
 import { PEOPLE } from '../data/people.js';
 import { SYSTEMS } from '../data/systems.js';
 import { $ } from '../utils/dom.js';
@@ -15,6 +15,7 @@ function renderTeam() {
   grid.innerHTML = Object.keys(PEOPLE).map(id => {
     const p = PEOPLE[id];
     const flows = flowsForPerson(id);
+    if (SPECIAL_PROJECTS.people.includes(id)) flows.push(SPECIAL_PROJECTS);
     const systems = Array.from(new Set(flows.flatMap(flow => flow.systems)));
     return `<button type="button" class="person-card ${p.lead ? 'person-card--lead' : ''}" data-person-filter="${esc(id)}" style="--pc:${p.color};--pc-bg:${p.bg}">
       <span class="person-cta"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
@@ -47,8 +48,7 @@ function renderFooterSystems() {
 
 function renderHeadCounts() {
   const supervisors = Object.keys(PEOPLE).length - COLLABORATORS.length;
-  const projects = FLOWS.filter(flow => flow.kind === 'projects')
-    .reduce((total, flow) => total + (flow.projects || []).length, 0);
+  const projects = SPECIAL_PROJECTS.projects.length;
   const setText = (selector, value) => {
     const node = $(selector);
     if (node) node.textContent = value;

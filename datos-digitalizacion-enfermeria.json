@@ -1,0 +1,3560 @@
+{
+  "version": 1,
+  "proyecto": {
+    "id": "digitalizacion-enfermeria",
+    "titulo": "Digitalización de Expedientes Pregrado - Posgrado (Enfermería)",
+    "estado": "En ejecución",
+    "responsableTrabajoReportado": {
+      "nombre": "Adriana Leonardo",
+      "origen": "Indicación del usuario",
+      "alcance": "Responsable del trabajo realizado hasta el momento; no implica asignación de todos los pendientes."
+    },
+    "fuente": "Consolidado_digitalizacion_Pregrado_Posgrado_Avance_mensual.xlsx",
+    "anioInventarioOrigen": 2024,
+    "anioReporteMensual": null,
+    "fechaInicio": null,
+    "fechaFin": null
+  },
+  "resumen": {
+    "pregrado": {
+      "expedientes": 6066,
+      "digitalizados": 789,
+      "pendientes": 5277,
+      "avance": 0.13006923837784373,
+      "fraccionPendiente": 0.8699307616221563,
+      "cajasIM": 73,
+      "cajasCompletas": 8,
+      "cajasParciales": 0,
+      "cajasSinIniciar": 65,
+      "cajasConDigitalizados": 8,
+      "cajasPendientes": 65,
+      "avanceCajasCompletas": 0.1095890410958904
+    },
+    "posgrado": {
+      "expedientes": 6083,
+      "digitalizados": 941,
+      "pendientes": 5142,
+      "avance": 0.15469340785796482,
+      "fraccionPendiente": 0.8453065921420352,
+      "cajasIM": 68,
+      "cajasCompletas": 5,
+      "cajasParciales": 8,
+      "cajasSinIniciar": 55,
+      "cajasConDigitalizados": 13,
+      "cajasPendientes": 63,
+      "avanceCajasCompletas": 0.07352941176470588
+    },
+    "total": {
+      "expedientes": 12149,
+      "digitalizados": 1730,
+      "pendientes": 10419,
+      "avance": 0.14239855132109638,
+      "fraccionPendiente": 0.8576014486789036,
+      "cajasIM": 141,
+      "cajasCompletas": 13,
+      "cajasParciales": 8,
+      "cajasSinIniciar": 120,
+      "cajasConDigitalizados": 21,
+      "cajasPendientes": 128,
+      "avanceCajasCompletas": 0.09219858156028368
+    },
+    "expedientesSinCaja": {
+      "pregrado": null,
+      "posgrado": 1
+    },
+    "indicadoresOriginales": [
+      {
+        "Indicador": "Expedientes contabilizados",
+        "Pregrado": 6066,
+        "Posgrado": 6083,
+        "Total general": 12149
+      },
+      {
+        "Indicador": "Expedientes digitalizados",
+        "Pregrado": 789,
+        "Posgrado": 941,
+        "Total general": 1730
+      },
+      {
+        "Indicador": "Expedientes pendientes",
+        "Pregrado": 5277,
+        "Posgrado": 5142,
+        "Total general": 10419
+      },
+      {
+        "Indicador": "Avance de digitalización",
+        "Pregrado": 0.13006923837784373,
+        "Posgrado": 0.15469340785796482,
+        "Total general": 0.14239855132109638
+      },
+      {
+        "Indicador": "Pendiente de digitalización",
+        "Pregrado": 0.8699307616221563,
+        "Posgrado": 0.8453065921420352,
+        "Total general": 0.8576014486789036
+      },
+      {
+        "Indicador": "Cajas Iron Mountain",
+        "Pregrado": 73,
+        "Posgrado": 68,
+        "Total general": 141
+      },
+      {
+        "Indicador": "Cajas completamente digitalizadas",
+        "Pregrado": 8,
+        "Posgrado": 5,
+        "Total general": 13
+      },
+      {
+        "Indicador": "Cajas parcialmente digitalizadas",
+        "Pregrado": 0,
+        "Posgrado": 8,
+        "Total general": 8
+      },
+      {
+        "Indicador": "Cajas sin digitalizar / sin iniciar",
+        "Pregrado": 65,
+        "Posgrado": 55,
+        "Total general": 120
+      },
+      {
+        "Indicador": "Cajas con expedientes digitalizados",
+        "Pregrado": 8,
+        "Posgrado": 13,
+        "Total general": 21
+      },
+      {
+        "Indicador": "Cajas pendientes de completar",
+        "Pregrado": 65,
+        "Posgrado": 63,
+        "Total general": 128
+      },
+      {
+        "Indicador": "Avance de cajas completas",
+        "Pregrado": 0.1095890410958904,
+        "Posgrado": 0.07352941176470588,
+        "Total general": 0.09219858156028368
+      },
+      {
+        "Indicador": "Expedientes pendientes sin caja (identificados)",
+        "Pregrado": "No disponible",
+        "Posgrado": 1,
+        "Total general": 1
+      }
+    ]
+  },
+  "pregrado": {
+    "detalle": [
+      {
+        "Inventario": "Pregrado Beneficencia",
+        "Expedientes": 2152,
+        "Cajas IM": 20,
+        "Digitalizados": 0,
+        "Pendientes": 2152,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 20,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 6
+      },
+      {
+        "Inventario": "Pregrado Convenio",
+        "Expedientes": 763,
+        "Cajas IM": 10,
+        "Digitalizados": 0,
+        "Pendientes": 763,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 10,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 7
+      },
+      {
+        "Inventario": "Pregrado Escuela de Sanidad Naval",
+        "Expedientes": 789,
+        "Cajas IM": 8,
+        "Digitalizados": 789,
+        "Pendientes": 0,
+        "Cajas completas": 8,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 0,
+        "Avance": 1,
+        "Estado declarado": "Completado: 100% digitalizado y control de calidad",
+        "Fila fuente": 8
+      },
+      {
+        "Inventario": "Pregrado Facultad",
+        "Expedientes": 1349,
+        "Cajas IM": 17,
+        "Digitalizados": 0,
+        "Pendientes": 1349,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 17,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 9
+      },
+      {
+        "Inventario": "Pregrado Programa complementario",
+        "Expedientes": 306,
+        "Cajas IM": 4,
+        "Digitalizados": 0,
+        "Pendientes": 306,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 4,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 10
+      },
+      {
+        "Inventario": "Pregrado Programa de Titulacion Extraordinaria",
+        "Expedientes": 182,
+        "Cajas IM": 2,
+        "Digitalizados": 0,
+        "Pendientes": 182,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 2,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 11
+      },
+      {
+        "Inventario": "Pregrado San Felipe",
+        "Expedientes": 405,
+        "Cajas IM": 4,
+        "Digitalizados": 0,
+        "Pendientes": 405,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 4,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 12
+      },
+      {
+        "Inventario": "10 Expedientes de Traslado",
+        "Expedientes": 120,
+        "Cajas IM": 8,
+        "Digitalizados": 0,
+        "Pendientes": 120,
+        "Cajas completas": 0,
+        "Cajas parciales": 0,
+        "Cajas sin iniciar": 8,
+        "Avance": 0,
+        "Estado declarado": "Pendiente de ejecucion",
+        "Fila fuente": 13
+      }
+    ],
+    "total": {
+      "Inventario": "TOTAL PREGRADO",
+      "Expedientes": 6066,
+      "Cajas IM": 73,
+      "Digitalizados": 789,
+      "Pendientes": 5277,
+      "Cajas completas": 8,
+      "Cajas parciales": 0,
+      "Cajas sin iniciar": 65,
+      "Avance": 0.13006923837784373,
+      "Estado declarado": null,
+      "Fila fuente": null
+    },
+    "criterio": "Avance derivado del estado declarado; sin detalle nominal ni IDs de caja."
+  },
+  "posgrado": {
+    "especialidades": [
+      {
+        "Especialidad": "Centro Quirúrgico Especializado",
+        "Expedientes": 1250,
+        "Digitalizados": 286,
+        "Pendientes": 964,
+        "Cajas con digitalizados": 7,
+        "Cajas con pendientes": 26,
+        "Avance": 0.2288
+      },
+      {
+        "Especialidad": "Emergencias y Desastres",
+        "Expedientes": 1038,
+        "Digitalizados": 113,
+        "Pendientes": 925,
+        "Cajas con digitalizados": 4,
+        "Cajas con pendientes": 29,
+        "Avance": 0.10886319845857419
+      },
+      {
+        "Especialidad": "Cuidados Intensivos",
+        "Expedientes": 973,
+        "Digitalizados": 104,
+        "Pendientes": 869,
+        "Cajas con digitalizados": 4,
+        "Cajas con pendientes": 25,
+        "Avance": 0.10688591983556012
+      },
+      {
+        "Especialidad": "Cuidados Intensivos Neonatales",
+        "Expedientes": 710,
+        "Digitalizados": 103,
+        "Pendientes": 607,
+        "Cajas con digitalizados": 5,
+        "Cajas con pendientes": 25,
+        "Avance": 0.14507042253521127
+      },
+      {
+        "Especialidad": "Cuidados Intensivos Pediátricos",
+        "Expedientes": 200,
+        "Digitalizados": 56,
+        "Pendientes": 144,
+        "Cajas con digitalizados": 6,
+        "Cajas con pendientes": 12,
+        "Avance": 0.28
+      },
+      {
+        "Especialidad": "Cuidados Nefrológicos",
+        "Expedientes": 435,
+        "Digitalizados": 50,
+        "Pendientes": 385,
+        "Cajas con digitalizados": 2,
+        "Cajas con pendientes": 19,
+        "Avance": 0.11494252873563218
+      },
+      {
+        "Especialidad": "Salud Ocupacional",
+        "Expedientes": 137,
+        "Digitalizados": 45,
+        "Pendientes": 92,
+        "Cajas con digitalizados": 2,
+        "Cajas con pendientes": 6,
+        "Avance": 0.3284671532846715
+      },
+      {
+        "Especialidad": "Cuidados Oncológicos",
+        "Expedientes": 268,
+        "Digitalizados": 35,
+        "Pendientes": 233,
+        "Cajas con digitalizados": 2,
+        "Cajas con pendientes": 15,
+        "Avance": 0.13059701492537312
+      },
+      {
+        "Especialidad": "Cuidados Intensivos Adultos",
+        "Expedientes": 78,
+        "Digitalizados": 26,
+        "Pendientes": 52,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 2,
+        "Avance": 0.3333333333333333
+      },
+      {
+        "Especialidad": "Cuidados Intensivos Nefrológicos",
+        "Expedientes": 100,
+        "Digitalizados": 25,
+        "Pendientes": 75,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 3,
+        "Avance": 0.25
+      },
+      {
+        "Especialidad": "Cuidados Intensivos Generales",
+        "Expedientes": 20,
+        "Digitalizados": 20,
+        "Pendientes": 0,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 0,
+        "Avance": 1
+      },
+      {
+        "Especialidad": "Cuidados Intensivos Cardiovasculares",
+        "Expedientes": 32,
+        "Digitalizados": 16,
+        "Pendientes": 16,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 1,
+        "Avance": 0.5
+      },
+      {
+        "Especialidad": "Enfermería Pediátrica",
+        "Expedientes": 190,
+        "Digitalizados": 15,
+        "Pendientes": 175,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 15,
+        "Avance": 0.07894736842105263
+      },
+      {
+        "Especialidad": "Enfermería Pediátrica del Hospital del Niño",
+        "Expedientes": 166,
+        "Digitalizados": 13,
+        "Pendientes": 153,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 5,
+        "Avance": 0.0783132530120482
+      },
+      {
+        "Especialidad": "Cuidados Pediátricos 1 Año",
+        "Expedientes": 12,
+        "Digitalizados": 12,
+        "Pendientes": 0,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 0,
+        "Avance": 1
+      },
+      {
+        "Especialidad": "Cuidado Cardiovascular",
+        "Expedientes": 297,
+        "Digitalizados": 10,
+        "Pendientes": 287,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 17,
+        "Avance": 0.03367003367003367
+      },
+      {
+        "Especialidad": "Cuidado a la Mujer y al Recién Nacido",
+        "Expedientes": 14,
+        "Digitalizados": 6,
+        "Pendientes": 8,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 2,
+        "Avance": 0.42857142857142855
+      },
+      {
+        "Especialidad": "Cuidados Pediátricos",
+        "Expedientes": 6,
+        "Digitalizados": 6,
+        "Pendientes": 0,
+        "Cajas con digitalizados": 1,
+        "Cajas con pendientes": 0,
+        "Avance": 1
+      },
+      {
+        "Especialidad": "Cardiovascular en Pediatría",
+        "Expedientes": 36,
+        "Digitalizados": 0,
+        "Pendientes": 36,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 1,
+        "Avance": 0
+      },
+      {
+        "Especialidad": "Gastroenterología",
+        "Expedientes": 35,
+        "Digitalizados": 0,
+        "Pendientes": 35,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 3,
+        "Avance": 0
+      },
+      {
+        "Especialidad": "Gastroenterología Endoscopia",
+        "Expedientes": 26,
+        "Digitalizados": 0,
+        "Pendientes": 26,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 1,
+        "Avance": 0
+      },
+      {
+        "Especialidad": "Maestría en Enfermería",
+        "Expedientes": 28,
+        "Digitalizados": 0,
+        "Pendientes": 28,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 4,
+        "Avance": 0
+      },
+      {
+        "Especialidad": "Neurología",
+        "Expedientes": 17,
+        "Digitalizados": 0,
+        "Pendientes": 17,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 2,
+        "Avance": 0
+      },
+      {
+        "Especialidad": "Perfusión Extracorpórea 1 Año",
+        "Expedientes": 11,
+        "Digitalizados": 0,
+        "Pendientes": 11,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 1,
+        "Avance": 0
+      },
+      {
+        "Especialidad": "Salud Mental y Psiquiatría",
+        "Expedientes": 4,
+        "Digitalizados": 0,
+        "Pendientes": 4,
+        "Cajas con digitalizados": 0,
+        "Cajas con pendientes": 1,
+        "Avance": 0
+      }
+    ],
+    "totalEspecialidades": {
+      "Especialidad": "TOTAL POSGRADO",
+      "Expedientes": 6083,
+      "Digitalizados": 941,
+      "Pendientes": 5142,
+      "Cajas con digitalizados": 13,
+      "Cajas con pendientes": 63,
+      "Avance": 0.15469340785796482
+    },
+    "cajas": [
+      {
+        "N.º caja Iron Mountain": "2032195467",
+        "Expedientes": 129,
+        "Digitalizados": 0,
+        "Pendientes": 129,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195468",
+        "Expedientes": 130,
+        "Digitalizados": 0,
+        "Pendientes": 130,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195469",
+        "Expedientes": 111,
+        "Digitalizados": 111,
+        "Pendientes": 0,
+        "Avance": 1,
+        "Estado": "Completa"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195470",
+        "Expedientes": 102,
+        "Digitalizados": 78,
+        "Pendientes": 24,
+        "Avance": 0.7647058823529411,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195471",
+        "Expedientes": 101,
+        "Digitalizados": 101,
+        "Pendientes": 0,
+        "Avance": 1,
+        "Estado": "Completa"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195472",
+        "Expedientes": 111,
+        "Digitalizados": 0,
+        "Pendientes": 111,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195473",
+        "Expedientes": 90,
+        "Digitalizados": 0,
+        "Pendientes": 90,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195474",
+        "Expedientes": 98,
+        "Digitalizados": 98,
+        "Pendientes": 0,
+        "Avance": 1,
+        "Estado": "Completa"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195475",
+        "Expedientes": 81,
+        "Digitalizados": 0,
+        "Pendientes": 81,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195476",
+        "Expedientes": 93,
+        "Digitalizados": 0,
+        "Pendientes": 93,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195477",
+        "Expedientes": 87,
+        "Digitalizados": 10,
+        "Pendientes": 77,
+        "Avance": 0.11494252873563218,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195478",
+        "Expedientes": 115,
+        "Digitalizados": 0,
+        "Pendientes": 115,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195479",
+        "Expedientes": 98,
+        "Digitalizados": 0,
+        "Pendientes": 98,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195480",
+        "Expedientes": 115,
+        "Digitalizados": 0,
+        "Pendientes": 115,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195481",
+        "Expedientes": 89,
+        "Digitalizados": 0,
+        "Pendientes": 89,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195482",
+        "Expedientes": 111,
+        "Digitalizados": 0,
+        "Pendientes": 111,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195483",
+        "Expedientes": 80,
+        "Digitalizados": 0,
+        "Pendientes": 80,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195484",
+        "Expedientes": 74,
+        "Digitalizados": 13,
+        "Pendientes": 61,
+        "Avance": 0.17567567567567569,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195485",
+        "Expedientes": 90,
+        "Digitalizados": 0,
+        "Pendientes": 90,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195486",
+        "Expedientes": 74,
+        "Digitalizados": 0,
+        "Pendientes": 74,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195487",
+        "Expedientes": 112,
+        "Digitalizados": 0,
+        "Pendientes": 112,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195488",
+        "Expedientes": 113,
+        "Digitalizados": 0,
+        "Pendientes": 113,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195489",
+        "Expedientes": 125,
+        "Digitalizados": 0,
+        "Pendientes": 125,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195490",
+        "Expedientes": 111,
+        "Digitalizados": 0,
+        "Pendientes": 111,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195491",
+        "Expedientes": 120,
+        "Digitalizados": 0,
+        "Pendientes": 120,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195492",
+        "Expedientes": 93,
+        "Digitalizados": 0,
+        "Pendientes": 93,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195493",
+        "Expedientes": 108,
+        "Digitalizados": 0,
+        "Pendientes": 108,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195494",
+        "Expedientes": 60,
+        "Digitalizados": 0,
+        "Pendientes": 60,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195495",
+        "Expedientes": 115,
+        "Digitalizados": 0,
+        "Pendientes": 115,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195496",
+        "Expedientes": 114,
+        "Digitalizados": 0,
+        "Pendientes": 114,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195497",
+        "Expedientes": 122,
+        "Digitalizados": 0,
+        "Pendientes": 122,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195498",
+        "Expedientes": 119,
+        "Digitalizados": 0,
+        "Pendientes": 119,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195499",
+        "Expedientes": 110,
+        "Digitalizados": 0,
+        "Pendientes": 110,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195500",
+        "Expedientes": 113,
+        "Digitalizados": 0,
+        "Pendientes": 113,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195501",
+        "Expedientes": 90,
+        "Digitalizados": 0,
+        "Pendientes": 90,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195502",
+        "Expedientes": 87,
+        "Digitalizados": 0,
+        "Pendientes": 87,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195503",
+        "Expedientes": 80,
+        "Digitalizados": 0,
+        "Pendientes": 80,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195504",
+        "Expedientes": 72,
+        "Digitalizados": 0,
+        "Pendientes": 72,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195505",
+        "Expedientes": 65,
+        "Digitalizados": 0,
+        "Pendientes": 65,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195506",
+        "Expedientes": 64,
+        "Digitalizados": 0,
+        "Pendientes": 64,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195507",
+        "Expedientes": 80,
+        "Digitalizados": 0,
+        "Pendientes": 80,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195508",
+        "Expedientes": 80,
+        "Digitalizados": 0,
+        "Pendientes": 80,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195509",
+        "Expedientes": 80,
+        "Digitalizados": 0,
+        "Pendientes": 80,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195510",
+        "Expedientes": 65,
+        "Digitalizados": 0,
+        "Pendientes": 65,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195511",
+        "Expedientes": 72,
+        "Digitalizados": 0,
+        "Pendientes": 72,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195512",
+        "Expedientes": 81,
+        "Digitalizados": 0,
+        "Pendientes": 81,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195513",
+        "Expedientes": 105,
+        "Digitalizados": 0,
+        "Pendientes": 105,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195514",
+        "Expedientes": 100,
+        "Digitalizados": 0,
+        "Pendientes": 100,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195515",
+        "Expedientes": 91,
+        "Digitalizados": 0,
+        "Pendientes": 91,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195516",
+        "Expedientes": 85,
+        "Digitalizados": 0,
+        "Pendientes": 85,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195517",
+        "Expedientes": 96,
+        "Digitalizados": 96,
+        "Pendientes": 0,
+        "Avance": 1,
+        "Estado": "Completa"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195518",
+        "Expedientes": 86,
+        "Digitalizados": 0,
+        "Pendientes": 86,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195519",
+        "Expedientes": 86,
+        "Digitalizados": 84,
+        "Pendientes": 2,
+        "Avance": 0.9767441860465116,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195520",
+        "Expedientes": 95,
+        "Digitalizados": 93,
+        "Pendientes": 2,
+        "Avance": 0.9789473684210527,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195521",
+        "Expedientes": 103,
+        "Digitalizados": 98,
+        "Pendientes": 5,
+        "Avance": 0.9514563106796117,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195522",
+        "Expedientes": 113,
+        "Digitalizados": 0,
+        "Pendientes": 113,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195523",
+        "Expedientes": 83,
+        "Digitalizados": 0,
+        "Pendientes": 83,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195524",
+        "Expedientes": 95,
+        "Digitalizados": 0,
+        "Pendientes": 95,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195525",
+        "Expedientes": 81,
+        "Digitalizados": 80,
+        "Pendientes": 1,
+        "Avance": 0.9876543209876543,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032195526",
+        "Expedientes": 84,
+        "Digitalizados": 0,
+        "Pendientes": 84,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032198997",
+        "Expedientes": 57,
+        "Digitalizados": 0,
+        "Pendientes": 57,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032198998",
+        "Expedientes": 33,
+        "Digitalizados": 0,
+        "Pendientes": 33,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032198999",
+        "Expedientes": 33,
+        "Digitalizados": 0,
+        "Pendientes": 33,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032199000",
+        "Expedientes": 72,
+        "Digitalizados": 0,
+        "Pendientes": 72,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032199001",
+        "Expedientes": 28,
+        "Digitalizados": 0,
+        "Pendientes": 28,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      },
+      {
+        "N.º caja Iron Mountain": "2032199002",
+        "Expedientes": 54,
+        "Digitalizados": 49,
+        "Pendientes": 5,
+        "Avance": 0.9074074074074074,
+        "Estado": "Parcial"
+      },
+      {
+        "N.º caja Iron Mountain": "2032199003",
+        "Expedientes": 30,
+        "Digitalizados": 30,
+        "Pendientes": 0,
+        "Avance": 1,
+        "Estado": "Completa"
+      },
+      {
+        "N.º caja Iron Mountain": "2032199004",
+        "Expedientes": 42,
+        "Digitalizados": 0,
+        "Pendientes": 42,
+        "Avance": 0,
+        "Estado": "Sin digitalizar"
+      }
+    ],
+    "expedientesSinCaja": {
+      "N.º caja Iron Mountain": "Sin caja registrada",
+      "Expedientes": 1,
+      "Digitalizados": 0,
+      "Pendientes": 1,
+      "Avance": 0,
+      "Estado": "Sin caja"
+    },
+    "totalCajas": {
+      "N.º caja Iron Mountain": "TOTAL POSGRADO",
+      "Expedientes": 6083,
+      "Digitalizados": 941,
+      "Pendientes": 5142,
+      "Avance": 0.15469340785796482,
+      "Estado": null
+    },
+    "criterio": "Cajas compartidas entre especialidades; no sumar las columnas de cajas por especialidad."
+  },
+  "avanceMensual": {
+    "nivel": "Posgrado",
+    "anio": null,
+    "detalle": [
+      {
+        "Mes": "Octubre",
+        "Expedientes escaneados": 345,
+        "Hojas escaneadas": 6844,
+        "Cajas procesadas reportadas": null,
+        "Hojas por expediente": 19.83768115942029,
+        "% de producción acumulada": 0.36663124335812963,
+        "Expedientes acumulados": 345,
+        "Hojas acumuladas": 6844,
+        "% del inventario Posgrado": 0.0567154364622719,
+        "Observación": "Cajas no informadas."
+      },
+      {
+        "Mes": "Noviembre",
+        "Expedientes escaneados": 596,
+        "Hojas escaneadas": 7122,
+        "Cajas procesadas reportadas": 48,
+        "Hojas por expediente": 11.949664429530202,
+        "% de producción acumulada": 0.6333687566418703,
+        "Expedientes acumulados": 941,
+        "Hojas acumuladas": 13966,
+        "% del inventario Posgrado": 0.15469340785796482,
+        "Observación": "48 cajas, según ubicación del dato en el reporte."
+      }
+    ],
+    "acumulado": {
+      "Mes": "ACUMULADO",
+      "Expedientes escaneados": 941,
+      "Hojas escaneadas": 13966,
+      "Cajas procesadas reportadas": 48,
+      "Hojas por expediente": 14.841657810839532,
+      "% de producción acumulada": 1,
+      "Expedientes acumulados": 941,
+      "Hojas acumuladas": 13966,
+      "% del inventario Posgrado": 0.15469340785796482,
+      "Observación": "Cajas: total de lo informado, no total único verificado."
+    },
+    "conciliacionYVariacion": [
+      {
+        "Indicador": "Digitalizados según inventario",
+        "Resultado": 941,
+        "Interpretación": "Dato verificado en el informe anterior.",
+        "null": null
+      },
+      {
+        "Indicador": "Escaneados según reporte mensual",
+        "Resultado": 941,
+        "Interpretación": "Producción informada; no sumar nuevamente.",
+        "null": null
+      },
+      {
+        "Indicador": "Diferencia de expedientes",
+        "Resultado": 0,
+        "Interpretación": "Coincidencia numérica; no acredita identidad individual.",
+        "null": null
+      },
+      {
+        "Indicador": "Variación de expedientes (nov. vs oct.)",
+        "Resultado": 0.7275362318840579,
+        "Interpretación": "Incremento de producción.",
+        "null": null
+      },
+      {
+        "Indicador": "Variación de hojas (nov. vs oct.)",
+        "Resultado": 0.0406195207481006,
+        "Interpretación": "Incremento de hojas escaneadas.",
+        "null": null
+      },
+      {
+        "Indicador": "Cajas procesadas reportadas",
+        "Resultado": 48,
+        "Interpretación": "No equiparables a cajas con expedientes digitalizados.",
+        "null": null
+      }
+    ],
+    "criterios": [
+      "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+      "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador."
+    ]
+  },
+  "planPendientes": {
+    "detalle": [
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "Pregrado Beneficencia",
+        "Cajas pendientes": 20,
+        "Expedientes pendientes": 2152,
+        "% carga pendiente": 0.20654573375563873,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "Pregrado Convenio",
+        "Cajas pendientes": 10,
+        "Expedientes pendientes": 763,
+        "% carga pendiente": 0.07323159612246857,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "Pregrado Facultad",
+        "Cajas pendientes": 17,
+        "Expedientes pendientes": 1349,
+        "% carga pendiente": 0.1294749976005375,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "Pregrado Programa complementario",
+        "Cajas pendientes": 4,
+        "Expedientes pendientes": 306,
+        "% carga pendiente": 0.02936942124964008,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "Pregrado Programa de Titulacion Extraordinaria",
+        "Cajas pendientes": 2,
+        "Expedientes pendientes": 182,
+        "% carga pendiente": 0.01746808714847874,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "Pregrado San Felipe",
+        "Cajas pendientes": 4,
+        "Expedientes pendientes": 405,
+        "% carga pendiente": 0.03887129283040599,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Pregrado",
+        "Inventario / situación": "10 Expedientes de Traslado",
+        "Cajas pendientes": 8,
+        "Expedientes pendientes": 120,
+        "% carga pendiente": 0.01151742009789807,
+        "Acción de trabajo": "Digitalizar y realizar control de calidad según estado declarado.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Posgrado",
+        "Inventario / situación": "Cajas parcialmente digitalizadas",
+        "Cajas pendientes": 8,
+        "Expedientes pendientes": 177,
+        "% carga pendiente": 0.016988194644399653,
+        "Acción de trabajo": "Completar expedientes pendientes de las cajas iniciadas.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Posgrado",
+        "Inventario / situación": "Cajas sin digitalizar",
+        "Cajas pendientes": 55,
+        "Expedientes pendientes": 4964,
+        "% carga pendiente": 0.47643727804971686,
+        "Acción de trabajo": "Digitalizar y validar los expedientes restantes.",
+        "estado": "Pendiente"
+      },
+      {
+        "Nivel": "Posgrado",
+        "Inventario / situación": "Expediente sin caja registrada",
+        "Cajas pendientes": 0,
+        "Expedientes pendientes": 1,
+        "% carga pendiente": 9.597850081581725e-05,
+        "Acción de trabajo": "Ubicar el expediente (fila 2307) y asignar caja.",
+        "estado": "Pendiente"
+      }
+    ],
+    "total": {
+      "Nivel": "TOTAL",
+      "Inventario / situación": "Carga pendiente",
+      "Cajas pendientes": 128,
+      "Expedientes pendientes": 10419,
+      "% carga pendiente": 0.9999999999999999,
+      "Acción de trabajo": null
+    },
+    "criterio": "Orden documental, no priorización aprobada; no existe asignación futura ni fechas."
+  },
+  "conciliacion": {
+    "detalle": [
+      {
+        "Nivel": "Pregrado",
+        "Expedientes inventario": 6066,
+        "Expedientes operativos": 6066,
+        "Diferencia": 0,
+        "Cajas inventario": 73,
+        "Cajas consolidadas": 73,
+        "Nota": "Suma de filas 6 a 13 del inventario."
+      },
+      {
+        "Nivel": "Posgrado",
+        "Expedientes inventario": 6084,
+        "Expedientes operativos": 6083,
+        "Diferencia": 1,
+        "Cajas inventario": 68,
+        "Cajas consolidadas": 68,
+        "Nota": "Un registro sin nombres fue excluido (fila 2908 del inventario individual)."
+      },
+      {
+        "Nivel": "TOTAL",
+        "Expedientes inventario": 12150,
+        "Expedientes operativos": 12149,
+        "Diferencia": 1,
+        "Cajas inventario": 141,
+        "Cajas consolidadas": 141,
+        "Nota": "La diferencia de 1 registro no altera la cantidad de cajas."
+      }
+    ],
+    "observaciones": [
+      {
+        "tema": "Pregrado: estado declarado",
+        "detalle": "Escuela de Sanidad Naval: 100 % digitalizado y control de calidad. Los siete inventarios restantes se clasifican como no iniciados (0 digitalizados) según “Pendiente de ejecución”."
+      },
+      {
+        "tema": "Pregrado: alcance",
+        "detalle": "No se dispone del número de caja individual, listado nominal, desglose por caja ni estado por expediente. No se puede comprobar independencia de cajas entre grupos ni avance individual."
+      },
+      {
+        "tema": "Pregrado: traslados",
+        "detalle": "La denominación original “10 Expedientes de Traslado” se conserva; la columna Total Expedientes indica 120, cifra utilizada en el cálculo."
+      },
+      {
+        "tema": "Posgrado: digitalización",
+        "detalle": "Se toman los 941 expedientes del informe anterior, clasificados por VALIDADO / DIGITALIZADO o validado y escaneado (incluye variantes y fechas)."
+      },
+      {
+        "tema": "Posgrado: cajas compartidas",
+        "detalle": "Las cifras por especialidad no son aditivas; una caja puede contener varias especialidades. El total de cajas se obtiene del detalle único."
+      },
+      {
+        "tema": "Control de calidad",
+        "detalle": "En Pregrado, el control de calidad está declarado concluido para Sanidad Naval. En Posgrado, se contabilizan los estados de digitalización; no se presupone control de calidad adicional."
+      },
+      {
+        "tema": "Posgrado: reclasificación",
+        "detalle": "El informe anterior corrigió 25 expedientes de Cuidados Nefrológicos a Cuidados Intensivos Nefrológicos; los totales no cambian."
+      },
+      {
+        "tema": "Fólderes vacíos",
+        "detalle": "Cantidad: 15. Incluidos en pendientes."
+      },
+      {
+        "tema": "Expedientes faltantes (verificación física)",
+        "detalle": "Cantidad: 9. Incluidos en pendientes."
+      },
+      {
+        "tema": "Sin número de caja",
+        "detalle": "Cantidad: 1. Fila 2307; especialidad inferida del bloque Cuidado Cardiovascular."
+      },
+      {
+        "tema": "Sin nombres",
+        "detalle": "Cantidad: 1. Fila 2908; excluida del total de expedientes."
+      },
+      {
+        "tema": "Variantes de especialidad",
+        "detalle": "Se unificaron tildes, errores ortográficos y denominaciones equivalentes."
+      },
+      {
+        "tema": "Especialidad fuera de F",
+        "detalle": "Se utilizó G o el encabezado de la sección cuando F no contenía la especialidad."
+      },
+      {
+        "tema": "Estados de digitalización",
+        "detalle": "VALIDADO / DIGITALIZADO o validado y escaneado; se aceptan variantes de espacios, mayúsculas y fechas."
+      },
+      {
+        "tema": "Registros repetidos",
+        "detalle": "No se deduplican nombres; cada fila válida es un expediente."
+      },
+      {
+        "tema": "Alcance",
+        "detalle": "Se analizó Hoja1; otras hojas no se sumaron para evitar duplicar registros."
+      },
+      {
+        "tema": "Trazabilidad",
+        "detalle": "La hoja 9 contiene fila de origen, especialidad original o encabezado, caja, estado original y clasificación."
+      },
+      {
+        "tema": "Producción mensual",
+        "detalle": "Reporte del usuario: octubre 345 expedientes y 6.844 hojas; noviembre 596 expedientes y 7.122 hojas. Año no indicado."
+      },
+      {
+        "tema": "No duplicación",
+        "detalle": "El total de 941 escaneados coincide con los 941 digitalizados del inventario. No se suman dos veces. No hay cruce nominal por mes."
+      },
+      {
+        "tema": "Cajas procesadas",
+        "detalle": "48 reportadas bajo noviembre, sin números de caja ni criterio de procesamiento. No se restan de las 63 cajas pendientes de Posgrado ni se asumen completas."
+      },
+      {
+        "tema": "Cobertura mensual",
+        "detalle": "No se recibió información mensual de Pregrado ni detalle mensual por especialidad o por ID de caja."
+      }
+    ]
+  },
+  "inventarioOrigen2024": {
+    "detalle": [
+      {
+        "Fila original": 6,
+        "Ítem": 1,
+        "Nombre del archivo / inventario": "Pregrado Beneficencia",
+        "Total expedientes": 2152,
+        "Cajas únicas (IM)": 20,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 7,
+        "Ítem": 2,
+        "Nombre del archivo / inventario": "Pregrado Convenio",
+        "Total expedientes": 763,
+        "Cajas únicas (IM)": 10,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 8,
+        "Ítem": 3,
+        "Nombre del archivo / inventario": "Pregrado Escuela de Sanidad Naval",
+        "Total expedientes": 789,
+        "Cajas únicas (IM)": 8,
+        "Observación original": "Completado: 100% digitalizado y control de calidad "
+      },
+      {
+        "Fila original": 9,
+        "Ítem": 4,
+        "Nombre del archivo / inventario": "Pregrado Facultad",
+        "Total expedientes": 1349,
+        "Cajas únicas (IM)": 17,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 10,
+        "Ítem": 5,
+        "Nombre del archivo / inventario": "Pregrado Programa complementario",
+        "Total expedientes": 306,
+        "Cajas únicas (IM)": 4,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 11,
+        "Ítem": 6,
+        "Nombre del archivo / inventario": "Pregrado Programa de Titulacion Extraordinaria",
+        "Total expedientes": 182,
+        "Cajas únicas (IM)": 2,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 12,
+        "Ítem": 7,
+        "Nombre del archivo / inventario": "Pregrado San Felipe",
+        "Total expedientes": 405,
+        "Cajas únicas (IM)": 4,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 13,
+        "Ítem": 8,
+        "Nombre del archivo / inventario": "10 Expedientes de Traslado",
+        "Total expedientes": 120,
+        "Cajas únicas (IM)": 8,
+        "Observación original": "Pendiente de ejecucion "
+      },
+      {
+        "Fila original": 14,
+        "Ítem": 9,
+        "Nombre del archivo / inventario": "Posgrado Inventario Enfermeria - Iron Mountain  2024.xlsx",
+        "Total expedientes": 6084,
+        "Cajas únicas (IM)": 68,
+        "Observación original": "En proceso de escaneo y control de calidadad , continua "
+      }
+    ],
+    "total": {
+      "Fila original": 15,
+      "Ítem": 10,
+      "Nombre del archivo / inventario": "TOTAL GENERAL",
+      "Total expedientes": 12150,
+      "Cajas únicas (IM)": 141,
+      "Observación original": null
+    }
+  },
+  "hojasFuente": {
+    "Resumen consolidado": {
+      "rango": "A1:D37",
+      "filas": [
+        [
+          "01 / Consolidado de digitalización · Pregrado y Posgrado",
+          null,
+          null,
+          null
+        ],
+        [
+          "Inventario Iron Mountain 2024 + informe detallado de Posgrado. Avance de Pregrado basado en observaciones de ejecución; Posgrado verificado por expediente.",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Indicador",
+          "Pregrado",
+          "Posgrado",
+          "Total general"
+        ],
+        [
+          "Expedientes contabilizados",
+          6066,
+          6083,
+          12149
+        ],
+        [
+          "Expedientes digitalizados",
+          789,
+          941,
+          1730
+        ],
+        [
+          "Expedientes pendientes",
+          5277,
+          5142,
+          10419
+        ],
+        [
+          "Avance de digitalización",
+          0.13006923837784373,
+          0.15469340785796482,
+          0.14239855132109638
+        ],
+        [
+          "Pendiente de digitalización",
+          0.8699307616221563,
+          0.8453065921420352,
+          0.8576014486789036
+        ],
+        [
+          "Cajas Iron Mountain",
+          73,
+          68,
+          141
+        ],
+        [
+          "Cajas completamente digitalizadas",
+          8,
+          5,
+          13
+        ],
+        [
+          "Cajas parcialmente digitalizadas",
+          0,
+          8,
+          8
+        ],
+        [
+          "Cajas sin digitalizar / sin iniciar",
+          65,
+          55,
+          120
+        ],
+        [
+          "Cajas con expedientes digitalizados",
+          8,
+          13,
+          21
+        ],
+        [
+          "Cajas pendientes de completar",
+          65,
+          63,
+          128
+        ],
+        [
+          "Avance de cajas completas",
+          0.1095890410958904,
+          0.07352941176470588,
+          0.09219858156028368
+        ],
+        [
+          "Expedientes pendientes sin caja (identificados)",
+          "No disponible",
+          1,
+          1
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Diferencia de inventario: 1 registro sin nombres en Posgrado, excluido del total operativo.",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Nivel",
+          "Digitalizados",
+          "Pendientes",
+          null
+        ],
+        [
+          "Pregrado",
+          789,
+          5277,
+          null
+        ],
+        [
+          "Posgrado",
+          941,
+          5142,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "PRODUCCIÓN MENSUAL REPORTADA · ENFERMERÍA – POSGRADO",
+          "PRODUCCIÓN MENSUAL REPORTADA · ENFERMERÍA – POSGRADO",
+          "PRODUCCIÓN MENSUAL REPORTADA · ENFERMERÍA – POSGRADO",
+          "PRODUCCIÓN MENSUAL REPORTADA · ENFERMERÍA – POSGRADO"
+        ],
+        [
+          "Indicador",
+          "Octubre",
+          "Noviembre",
+          "Acumulado reportado"
+        ],
+        [
+          "Expedientes escaneados",
+          345,
+          596,
+          941
+        ],
+        [
+          "Hojas escaneadas",
+          6844,
+          7122,
+          13966
+        ],
+        [
+          "Cajas procesadas reportadas",
+          "No informado",
+          48,
+          48
+        ],
+        [
+          "Avance acumulado sobre Posgrado",
+          0.0567154364622719,
+          0.15469340785796482,
+          0.15469340785796482
+        ],
+        [
+          "Diferencia frente a digitalizados del inventario",
+          null,
+          null,
+          0
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Los 941 expedientes mensuales coinciden con el total digitalizado de Posgrado; no se duplican. Las 48 cajas procesadas no modifican los estados de caja del inventario.",
+          "Los 941 expedientes mensuales coinciden con el total digitalizado de Posgrado; no se duplican. Las 48 cajas procesadas no modifican los estados de caja del inventario.",
+          "Los 941 expedientes mensuales coinciden con el total digitalizado de Posgrado; no se duplican. Las 48 cajas procesadas no modifican los estados de caja del inventario.",
+          "Los 941 expedientes mensuales coinciden con el total digitalizado de Posgrado; no se duplican. Las 48 cajas procesadas no modifican los estados de caja del inventario."
+        ],
+        [
+          "El dato de 48 cajas se ubica en noviembre según el reporte recibido. Octubre: sin cifra de cajas. Año del reporte no indicado. Consulte la hoja Avance mensual.",
+          "El dato de 48 cajas se ubica en noviembre según el reporte recibido. Octubre: sin cifra de cajas. Año del reporte no indicado. Consulte la hoja Avance mensual.",
+          "El dato de 48 cajas se ubica en noviembre según el reporte recibido. Octubre: sin cifra de cajas. Año del reporte no indicado. Consulte la hoja Avance mensual.",
+          "El dato de 48 cajas se ubica en noviembre según el reporte recibido. Octubre: sin cifra de cajas. Año del reporte no indicado. Consulte la hoja Avance mensual."
+        ]
+      ]
+    },
+    "Pregrado": {
+      "rango": "A1:K14",
+      "filas": [
+        [
+          "02 / Pregrado · inventarios y avance",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fuente: inventario 2024, filas 6–13. La clasificación de avance se deriva del estado declarado; no se cuenta con el listado individual de expedientes o cajas.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Inventario",
+          "Expedientes",
+          "Cajas IM",
+          "Digitalizados",
+          "Pendientes",
+          "Cajas completas",
+          "Cajas parciales",
+          "Cajas sin iniciar",
+          "Avance",
+          "Estado declarado",
+          "Fila fuente"
+        ],
+        [
+          "Pregrado Beneficencia",
+          2152,
+          20,
+          0,
+          2152,
+          0,
+          0,
+          20,
+          0,
+          "Pendiente de ejecucion",
+          6
+        ],
+        [
+          "Pregrado Convenio",
+          763,
+          10,
+          0,
+          763,
+          0,
+          0,
+          10,
+          0,
+          "Pendiente de ejecucion",
+          7
+        ],
+        [
+          "Pregrado Escuela de Sanidad Naval",
+          789,
+          8,
+          789,
+          0,
+          8,
+          0,
+          0,
+          1,
+          "Completado: 100% digitalizado y control de calidad",
+          8
+        ],
+        [
+          "Pregrado Facultad",
+          1349,
+          17,
+          0,
+          1349,
+          0,
+          0,
+          17,
+          0,
+          "Pendiente de ejecucion",
+          9
+        ],
+        [
+          "Pregrado Programa complementario",
+          306,
+          4,
+          0,
+          306,
+          0,
+          0,
+          4,
+          0,
+          "Pendiente de ejecucion",
+          10
+        ],
+        [
+          "Pregrado Programa de Titulacion Extraordinaria",
+          182,
+          2,
+          0,
+          182,
+          0,
+          0,
+          2,
+          0,
+          "Pendiente de ejecucion",
+          11
+        ],
+        [
+          "Pregrado San Felipe",
+          405,
+          4,
+          0,
+          405,
+          0,
+          0,
+          4,
+          0,
+          "Pendiente de ejecucion",
+          12
+        ],
+        [
+          "10 Expedientes de Traslado",
+          120,
+          8,
+          0,
+          120,
+          0,
+          0,
+          8,
+          0,
+          "Pendiente de ejecucion",
+          13
+        ],
+        [
+          "TOTAL PREGRADO",
+          6066,
+          73,
+          789,
+          5277,
+          8,
+          0,
+          65,
+          0.13006923837784373,
+          null,
+          null
+        ]
+      ]
+    },
+    "Posgrado especialidades": {
+      "rango": "A1:G31",
+      "filas": [
+        [
+          "03 / Posgrado · especialidades",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fuente: Informe_digitalizacion_Posgrado.xlsx, hoja 3 Especialidades. Las cajas por especialidad no se suman: pueden contener varias especialidades.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Especialidad",
+          "Expedientes",
+          "Digitalizados",
+          "Pendientes",
+          "Cajas con digitalizados",
+          "Cajas con pendientes",
+          "Avance"
+        ],
+        [
+          "Centro Quirúrgico Especializado",
+          1250,
+          286,
+          964,
+          7,
+          26,
+          0.2288
+        ],
+        [
+          "Emergencias y Desastres",
+          1038,
+          113,
+          925,
+          4,
+          29,
+          0.10886319845857419
+        ],
+        [
+          "Cuidados Intensivos",
+          973,
+          104,
+          869,
+          4,
+          25,
+          0.10688591983556012
+        ],
+        [
+          "Cuidados Intensivos Neonatales",
+          710,
+          103,
+          607,
+          5,
+          25,
+          0.14507042253521127
+        ],
+        [
+          "Cuidados Intensivos Pediátricos",
+          200,
+          56,
+          144,
+          6,
+          12,
+          0.28
+        ],
+        [
+          "Cuidados Nefrológicos",
+          435,
+          50,
+          385,
+          2,
+          19,
+          0.11494252873563218
+        ],
+        [
+          "Salud Ocupacional",
+          137,
+          45,
+          92,
+          2,
+          6,
+          0.3284671532846715
+        ],
+        [
+          "Cuidados Oncológicos",
+          268,
+          35,
+          233,
+          2,
+          15,
+          0.13059701492537312
+        ],
+        [
+          "Cuidados Intensivos Adultos",
+          78,
+          26,
+          52,
+          1,
+          2,
+          0.3333333333333333
+        ],
+        [
+          "Cuidados Intensivos Nefrológicos",
+          100,
+          25,
+          75,
+          1,
+          3,
+          0.25
+        ],
+        [
+          "Cuidados Intensivos Generales",
+          20,
+          20,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "Cuidados Intensivos Cardiovasculares",
+          32,
+          16,
+          16,
+          1,
+          1,
+          0.5
+        ],
+        [
+          "Enfermería Pediátrica",
+          190,
+          15,
+          175,
+          1,
+          15,
+          0.07894736842105263
+        ],
+        [
+          "Enfermería Pediátrica del Hospital del Niño",
+          166,
+          13,
+          153,
+          1,
+          5,
+          0.0783132530120482
+        ],
+        [
+          "Cuidados Pediátricos 1 Año",
+          12,
+          12,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "Cuidado Cardiovascular",
+          297,
+          10,
+          287,
+          1,
+          17,
+          0.03367003367003367
+        ],
+        [
+          "Cuidado a la Mujer y al Recién Nacido",
+          14,
+          6,
+          8,
+          1,
+          2,
+          0.42857142857142855
+        ],
+        [
+          "Cuidados Pediátricos",
+          6,
+          6,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "Cardiovascular en Pediatría",
+          36,
+          0,
+          36,
+          0,
+          1,
+          0
+        ],
+        [
+          "Gastroenterología",
+          35,
+          0,
+          35,
+          0,
+          3,
+          0
+        ],
+        [
+          "Gastroenterología Endoscopia",
+          26,
+          0,
+          26,
+          0,
+          1,
+          0
+        ],
+        [
+          "Maestría en Enfermería",
+          28,
+          0,
+          28,
+          0,
+          4,
+          0
+        ],
+        [
+          "Neurología",
+          17,
+          0,
+          17,
+          0,
+          2,
+          0
+        ],
+        [
+          "Perfusión Extracorpórea 1 Año",
+          11,
+          0,
+          11,
+          0,
+          1,
+          0
+        ],
+        [
+          "Salud Mental y Psiquiatría",
+          4,
+          0,
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          "TOTAL POSGRADO",
+          6083,
+          941,
+          5142,
+          13,
+          63,
+          0.15469340785796482
+        ]
+      ]
+    },
+    "Posgrado cajas": {
+      "rango": "A1:F75",
+      "filas": [
+        [
+          "04 / Posgrado · 68 cajas Iron Mountain",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fuente: Informe_digitalizacion_Posgrado.xlsx, hoja 5 Avance por cajas. Se añade una fila para el expediente pendiente sin caja asignada.",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "N.º caja Iron Mountain",
+          "Expedientes",
+          "Digitalizados",
+          "Pendientes",
+          "Avance",
+          "Estado"
+        ],
+        [
+          "2032195467",
+          129,
+          0,
+          129,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195468",
+          130,
+          0,
+          130,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195469",
+          111,
+          111,
+          0,
+          1,
+          "Completa"
+        ],
+        [
+          "2032195470",
+          102,
+          78,
+          24,
+          0.7647058823529411,
+          "Parcial"
+        ],
+        [
+          "2032195471",
+          101,
+          101,
+          0,
+          1,
+          "Completa"
+        ],
+        [
+          "2032195472",
+          111,
+          0,
+          111,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195473",
+          90,
+          0,
+          90,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195474",
+          98,
+          98,
+          0,
+          1,
+          "Completa"
+        ],
+        [
+          "2032195475",
+          81,
+          0,
+          81,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195476",
+          93,
+          0,
+          93,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195477",
+          87,
+          10,
+          77,
+          0.11494252873563218,
+          "Parcial"
+        ],
+        [
+          "2032195478",
+          115,
+          0,
+          115,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195479",
+          98,
+          0,
+          98,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195480",
+          115,
+          0,
+          115,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195481",
+          89,
+          0,
+          89,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195482",
+          111,
+          0,
+          111,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195483",
+          80,
+          0,
+          80,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195484",
+          74,
+          13,
+          61,
+          0.17567567567567569,
+          "Parcial"
+        ],
+        [
+          "2032195485",
+          90,
+          0,
+          90,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195486",
+          74,
+          0,
+          74,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195487",
+          112,
+          0,
+          112,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195488",
+          113,
+          0,
+          113,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195489",
+          125,
+          0,
+          125,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195490",
+          111,
+          0,
+          111,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195491",
+          120,
+          0,
+          120,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195492",
+          93,
+          0,
+          93,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195493",
+          108,
+          0,
+          108,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195494",
+          60,
+          0,
+          60,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195495",
+          115,
+          0,
+          115,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195496",
+          114,
+          0,
+          114,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195497",
+          122,
+          0,
+          122,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195498",
+          119,
+          0,
+          119,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195499",
+          110,
+          0,
+          110,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195500",
+          113,
+          0,
+          113,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195501",
+          90,
+          0,
+          90,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195502",
+          87,
+          0,
+          87,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195503",
+          80,
+          0,
+          80,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195504",
+          72,
+          0,
+          72,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195505",
+          65,
+          0,
+          65,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195506",
+          64,
+          0,
+          64,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195507",
+          80,
+          0,
+          80,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195508",
+          80,
+          0,
+          80,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195509",
+          80,
+          0,
+          80,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195510",
+          65,
+          0,
+          65,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195511",
+          72,
+          0,
+          72,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195512",
+          81,
+          0,
+          81,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195513",
+          105,
+          0,
+          105,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195514",
+          100,
+          0,
+          100,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195515",
+          91,
+          0,
+          91,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195516",
+          85,
+          0,
+          85,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195517",
+          96,
+          96,
+          0,
+          1,
+          "Completa"
+        ],
+        [
+          "2032195518",
+          86,
+          0,
+          86,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195519",
+          86,
+          84,
+          2,
+          0.9767441860465116,
+          "Parcial"
+        ],
+        [
+          "2032195520",
+          95,
+          93,
+          2,
+          0.9789473684210527,
+          "Parcial"
+        ],
+        [
+          "2032195521",
+          103,
+          98,
+          5,
+          0.9514563106796117,
+          "Parcial"
+        ],
+        [
+          "2032195522",
+          113,
+          0,
+          113,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195523",
+          83,
+          0,
+          83,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195524",
+          95,
+          0,
+          95,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032195525",
+          81,
+          80,
+          1,
+          0.9876543209876543,
+          "Parcial"
+        ],
+        [
+          "2032195526",
+          84,
+          0,
+          84,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032198997",
+          57,
+          0,
+          57,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032198998",
+          33,
+          0,
+          33,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032198999",
+          33,
+          0,
+          33,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032199000",
+          72,
+          0,
+          72,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032199001",
+          28,
+          0,
+          28,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "2032199002",
+          54,
+          49,
+          5,
+          0.9074074074074074,
+          "Parcial"
+        ],
+        [
+          "2032199003",
+          30,
+          30,
+          0,
+          1,
+          "Completa"
+        ],
+        [
+          "2032199004",
+          42,
+          0,
+          42,
+          0,
+          "Sin digitalizar"
+        ],
+        [
+          "Sin caja registrada",
+          1,
+          0,
+          1,
+          0,
+          "Sin caja"
+        ],
+        [
+          "TOTAL POSGRADO",
+          6083,
+          941,
+          5142,
+          0.15469340785796482,
+          null
+        ]
+      ]
+    },
+    "Plan de pendientes": {
+      "rango": "A1:F16",
+      "filas": [
+        [
+          "05 / Carga pendiente para el plan de trabajo",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Distribución por inventario de Pregrado y por estado de cajas de Posgrado. El orden es documental, no una priorización aprobada.",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Nivel",
+          "Inventario / situación",
+          "Cajas pendientes",
+          "Expedientes pendientes",
+          "% carga pendiente",
+          "Acción de trabajo"
+        ],
+        [
+          "Pregrado",
+          "Pregrado Beneficencia",
+          20,
+          2152,
+          0.20654573375563873,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Pregrado",
+          "Pregrado Convenio",
+          10,
+          763,
+          0.07323159612246857,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Pregrado",
+          "Pregrado Facultad",
+          17,
+          1349,
+          0.1294749976005375,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Pregrado",
+          "Pregrado Programa complementario",
+          4,
+          306,
+          0.02936942124964008,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Pregrado",
+          "Pregrado Programa de Titulacion Extraordinaria",
+          2,
+          182,
+          0.01746808714847874,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Pregrado",
+          "Pregrado San Felipe",
+          4,
+          405,
+          0.03887129283040599,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Pregrado",
+          "10 Expedientes de Traslado",
+          8,
+          120,
+          0.01151742009789807,
+          "Digitalizar y realizar control de calidad según estado declarado."
+        ],
+        [
+          "Posgrado",
+          "Cajas parcialmente digitalizadas",
+          8,
+          177,
+          0.016988194644399653,
+          "Completar expedientes pendientes de las cajas iniciadas."
+        ],
+        [
+          "Posgrado",
+          "Cajas sin digitalizar",
+          55,
+          4964,
+          0.47643727804971686,
+          "Digitalizar y validar los expedientes restantes."
+        ],
+        [
+          "Posgrado",
+          "Expediente sin caja registrada",
+          0,
+          1,
+          9.597850081581725e-05,
+          "Ubicar el expediente (fila 2307) y asignar caja."
+        ],
+        [
+          "TOTAL",
+          "Carga pendiente",
+          128,
+          10419,
+          0.9999999999999999,
+          null
+        ]
+      ]
+    },
+    "Conciliación y criterios": {
+      "rango": "A1:G31",
+      "filas": [
+        [
+          "06 / Conciliación, incidencias y criterios",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fuentes: Consolidado_Inventario_Iron_Mountain_2024.xlsx e Informe_digitalizacion_Posgrado.xlsx. Las diferencias se documentan sin modificar las cifras de origen.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Nivel",
+          "Expedientes inventario",
+          "Expedientes operativos",
+          "Diferencia",
+          "Cajas inventario",
+          "Cajas consolidadas",
+          "Nota"
+        ],
+        [
+          "Pregrado",
+          6066,
+          6066,
+          0,
+          73,
+          73,
+          "Suma de filas 6 a 13 del inventario."
+        ],
+        [
+          "Posgrado",
+          6084,
+          6083,
+          1,
+          68,
+          68,
+          "Un registro sin nombres fue excluido (fila 2908 del inventario individual)."
+        ],
+        [
+          "TOTAL",
+          12150,
+          12149,
+          1,
+          141,
+          141,
+          "La diferencia de 1 registro no altera la cantidad de cajas."
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "CRITERIOS Y OBSERVACIONES DE CONTROL",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Pregrado: estado declarado",
+          null,
+          "Escuela de Sanidad Naval: 100 % digitalizado y control de calidad. Los siete inventarios restantes se clasifican como no iniciados (0 digitalizados) según “Pendiente de ejecución”.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Pregrado: alcance",
+          null,
+          "No se dispone del número de caja individual, listado nominal, desglose por caja ni estado por expediente. No se puede comprobar independencia de cajas entre grupos ni avance individual.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Pregrado: traslados",
+          null,
+          "La denominación original “10 Expedientes de Traslado” se conserva; la columna Total Expedientes indica 120, cifra utilizada en el cálculo.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Posgrado: digitalización",
+          null,
+          "Se toman los 941 expedientes del informe anterior, clasificados por VALIDADO / DIGITALIZADO o validado y escaneado (incluye variantes y fechas).",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Posgrado: cajas compartidas",
+          null,
+          "Las cifras por especialidad no son aditivas; una caja puede contener varias especialidades. El total de cajas se obtiene del detalle único.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Control de calidad",
+          null,
+          "En Pregrado, el control de calidad está declarado concluido para Sanidad Naval. En Posgrado, se contabilizan los estados de digitalización; no se presupone control de calidad adicional.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Posgrado: reclasificación",
+          null,
+          "El informe anterior corrigió 25 expedientes de Cuidados Nefrológicos a Cuidados Intensivos Nefrológicos; los totales no cambian.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fólderes vacíos",
+          null,
+          "Cantidad: 15. Incluidos en pendientes.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Expedientes faltantes (verificación física)",
+          null,
+          "Cantidad: 9. Incluidos en pendientes.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Sin número de caja",
+          null,
+          "Cantidad: 1. Fila 2307; especialidad inferida del bloque Cuidado Cardiovascular.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Sin nombres",
+          null,
+          "Cantidad: 1. Fila 2908; excluida del total de expedientes.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Variantes de especialidad",
+          null,
+          "Se unificaron tildes, errores ortográficos y denominaciones equivalentes.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Especialidad fuera de F",
+          null,
+          "Se utilizó G o el encabezado de la sección cuando F no contenía la especialidad.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Estados de digitalización",
+          null,
+          "VALIDADO / DIGITALIZADO o validado y escaneado; se aceptan variantes de espacios, mayúsculas y fechas.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Registros repetidos",
+          null,
+          "No se deduplican nombres; cada fila válida es un expediente.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Alcance",
+          null,
+          "Se analizó Hoja1; otras hojas no se sumaron para evitar duplicar registros.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Trazabilidad",
+          null,
+          "La hoja 9 contiene fila de origen, especialidad original o encabezado, caja, estado original y clasificación.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Producción mensual",
+          null,
+          "Reporte del usuario: octubre 345 expedientes y 6.844 hojas; noviembre 596 expedientes y 7.122 hojas. Año no indicado.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "No duplicación",
+          null,
+          "El total de 941 escaneados coincide con los 941 digitalizados del inventario. No se suman dos veces. No hay cruce nominal por mes.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Cajas procesadas",
+          null,
+          "48 reportadas bajo noviembre, sin números de caja ni criterio de procesamiento. No se restan de las 63 cajas pendientes de Posgrado ni se asumen completas.",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Cobertura mensual",
+          null,
+          "No se recibió información mensual de Pregrado ni detalle mensual por especialidad o por ID de caja.",
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "Fuente inventario 2024": {
+      "rango": "A1:F15",
+      "filas": [
+        [
+          "07 / Inventario de origen 2024",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fuente: Consolidado_Inventario_Iron_Mountain_2024.xlsx · Resumen General · filas 5–15. Se mantienen las denominaciones y cifras originales.",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Fila original",
+          "Ítem",
+          "Nombre del archivo / inventario",
+          "Total expedientes",
+          "Cajas únicas (IM)",
+          "Observación original"
+        ],
+        [
+          6,
+          1,
+          "Pregrado Beneficencia",
+          2152,
+          20,
+          "Pendiente de ejecucion "
+        ],
+        [
+          7,
+          2,
+          "Pregrado Convenio",
+          763,
+          10,
+          "Pendiente de ejecucion "
+        ],
+        [
+          8,
+          3,
+          "Pregrado Escuela de Sanidad Naval",
+          789,
+          8,
+          "Completado: 100% digitalizado y control de calidad "
+        ],
+        [
+          9,
+          4,
+          "Pregrado Facultad",
+          1349,
+          17,
+          "Pendiente de ejecucion "
+        ],
+        [
+          10,
+          5,
+          "Pregrado Programa complementario",
+          306,
+          4,
+          "Pendiente de ejecucion "
+        ],
+        [
+          11,
+          6,
+          "Pregrado Programa de Titulacion Extraordinaria",
+          182,
+          2,
+          "Pendiente de ejecucion "
+        ],
+        [
+          12,
+          7,
+          "Pregrado San Felipe",
+          405,
+          4,
+          "Pendiente de ejecucion "
+        ],
+        [
+          13,
+          8,
+          "10 Expedientes de Traslado",
+          120,
+          8,
+          "Pendiente de ejecucion "
+        ],
+        [
+          14,
+          9,
+          "Posgrado Inventario Enfermeria - Iron Mountain  2024.xlsx",
+          6084,
+          68,
+          "En proceso de escaneo y control de calidadad , continua "
+        ],
+        [
+          15,
+          10,
+          "TOTAL GENERAL",
+          12150,
+          141,
+          null
+        ]
+      ]
+    },
+    "Avance mensual": {
+      "rango": "A1:J20",
+      "filas": [
+        [
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado",
+          "08 / Producción mensual · Enfermería – Posgrado"
+        ],
+        [
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados.",
+          "Fuente: reporte de producción de octubre y noviembre proporcionado por el usuario. Año no indicado. Las celdas de captura se muestran en azul; el resto son cálculos vinculados."
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Mes",
+          "Expedientes escaneados",
+          "Hojas escaneadas",
+          "Cajas procesadas reportadas",
+          "Hojas por expediente",
+          "% de producción acumulada",
+          "Expedientes acumulados",
+          "Hojas acumuladas",
+          "% del inventario Posgrado",
+          "Observación"
+        ],
+        [
+          "Octubre",
+          345,
+          6844,
+          null,
+          19.83768115942029,
+          0.36663124335812963,
+          345,
+          6844,
+          0.0567154364622719,
+          "Cajas no informadas."
+        ],
+        [
+          "Noviembre",
+          596,
+          7122,
+          48,
+          11.949664429530202,
+          0.6333687566418703,
+          941,
+          13966,
+          0.15469340785796482,
+          "48 cajas, según ubicación del dato en el reporte."
+        ],
+        [
+          "ACUMULADO",
+          941,
+          13966,
+          48,
+          14.841657810839532,
+          1,
+          941,
+          13966,
+          0.15469340785796482,
+          "Cajas: total de lo informado, no total único verificado."
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL",
+          "CONCILIACIÓN CON EL INVENTARIO Y VARIACIÓN MENSUAL"
+        ],
+        [
+          "Indicador",
+          "Resultado",
+          "Interpretación",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Digitalizados según inventario",
+          941,
+          "Dato verificado en el informe anterior.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Escaneados según reporte mensual",
+          941,
+          "Producción informada; no sumar nuevamente.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Diferencia de expedientes",
+          0,
+          "Coincidencia numérica; no acredita identidad individual.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Variación de expedientes (nov. vs oct.)",
+          0.7275362318840579,
+          "Incremento de producción.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Variación de hojas (nov. vs oct.)",
+          0.0406195207481006,
+          "Incremento de hojas escaneadas.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Cajas procesadas reportadas",
+          48,
+          "No equiparables a cajas con expedientes digitalizados.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario.",
+          "Las 48 cajas se registran como producción operativa reportada en noviembre. No se informan IDs de caja, criterio de procesamiento ni si son únicas. Se conservan los estados verificados del inventario."
+        ],
+        [
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador.",
+          "No se dispone de producción mensual de Pregrado, ni de desglose por especialidad de Posgrado o fechas individuales. El porcentaje acumulado usa los 6.083 expedientes del inventario como denominador."
+        ]
+      ]
+    }
+  },
+  "reglas": [
+    "Avance = digitalizados / expedientes operativos; no promedio de porcentajes.",
+    "No sumar nuevamente producción mensual, especialidades, cajas o plan de pendientes al total operativo.",
+    "Cajas por especialidad no aditivas. El expediente sin caja no es una caja.",
+    "48 cajas procesadas reportadas no equivalen a cajas completas ni únicas.",
+    "Los 15 fólderes vacíos y 9 expedientes faltantes están incluidos en pendientes.",
+    "Un registro sin nombres se excluye del total operativo; conservar diferencia respecto al inventario original.",
+    "No inferir año del reporte mensual, producción mensual de Pregrado, detalle nominal, IDs de Pregrado o cruce entre meses, cajas y especialidades.",
+    "El control de calidad concluido se declara para Sanidad Naval; no inferir control de calidad adicional en Posgrado.",
+    "El estado de los pendientes de este proyecto sí forma parte del denominador del avance, a diferencia del proyecto anterior."
+  ]
+}

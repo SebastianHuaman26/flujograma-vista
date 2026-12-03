@@ -1,0 +1,1488 @@
+{
+  "version": 1,
+  "tituloPlan": "Plan de Trabajo Diciembre 2026-2027",
+  "tituloGantt": "Diagrama de Gantt — Ejecución y planificación 2026-2027",
+  "fuentes": {
+    "plan": "Editable-Plan de trabajo Archivo 2027.docx",
+    "resoluciones": "datos-proyecto-resoluciones-v3.json",
+    "enfermeria": "datos-digitalizacion-enfermeria.json"
+  },
+  "fechaReferenciaAnalisis": "2026-12-03",
+  "notaFechaReferencia": "Fecha de elaboración, no fecha certificada de corte de los inventarios.",
+  "plan": {
+    "id": "plan-2027",
+    "categorias": [
+      {
+        "id": "calendarizada",
+        "titulo": "Etapa 1 · Actividades calendarizadas"
+      },
+      {
+        "id": "sin_calendarizar",
+        "titulo": "Actividades pendientes de calendarización"
+      },
+      {
+        "id": "propuesta",
+        "titulo": "Propuestas por evaluar"
+      }
+    ],
+    "actividades": [
+      {
+        "id": "plan-01",
+        "numero": 1,
+        "titulo": "Digitación de sílabos de Medicina",
+        "categoria": "calendarizada",
+        "inicioPlan": "2026-12-04",
+        "finEstimado": "2027-04-27",
+        "duracionDiasLaborablesDeclarada": 98,
+        "responsables": [
+          {
+            "nombre": "Klaudia Talledo",
+            "rol": "Asignación según plan",
+            "fechaIncorporacionConfirmada": null
+          },
+          {
+            "nombre": "Yomira Diaz",
+            "rol": "Asignación según plan",
+            "fechaIncorporacionConfirmada": null
+          },
+          {
+            "nombre": "Grace Guillen",
+            "rol": "Asignación según plan",
+            "fechaIncorporacionConfirmada": null
+          }
+        ],
+        "personasRequeridas": 3,
+        "indicadores": [
+          {
+            "concepto": "Sílabos pendientes",
+            "valor": 597,
+            "unidad": "sílabos"
+          },
+          {
+            "concepto": "Hojas pendientes",
+            "valor": 7173,
+            "unidad": "hojas"
+          },
+          {
+            "concepto": "Promedio por persona",
+            "valor": 26,
+            "unidad": "hojas/día"
+          },
+          {
+            "concepto": "Productividad conjunta",
+            "valor": 78,
+            "unidad": "hojas/día"
+          }
+        ],
+        "observaciones": [
+          "Duración declarada de 98 días; cálculo simple por cuota: 7.173/78 = 91,96 días. No sustituir la duración oficial."
+        ],
+        "tablaOriginal": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Sílabos de Medicina  pendientes de digitación",
+            "597"
+          ],
+          [
+            "Hojas pendientes ",
+            "7,173"
+          ],
+          [
+            "Personal asignado",
+            "3 personas\n(Klaudia-Yomira-Grace)"
+          ],
+          [
+            "Promedio por persona",
+            "26 hojas/día"
+          ],
+          [
+            "Productividad conjunta",
+            "78 hojas/día"
+          ],
+          [
+            "Duración estimada",
+            "98 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "04 diciembre de 2026"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "27 de abril de 2027"
+          ]
+        ],
+        "estado": "Programada",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-02",
+        "numero": 2,
+        "titulo": "Digitalización de expedientes FAENF",
+        "categoria": "calendarizada",
+        "inicioPlan": "2026-10-20",
+        "finEstimado": "2027-11-25",
+        "duracionDiasLaborablesDeclarada": 274,
+        "responsables": [
+          {
+            "nombre": "Adriana Leonardo",
+            "rol": "Responsable del trabajo reportado en octubre y noviembre",
+            "fechaIncorporacionConfirmada": null
+          },
+          {
+            "nombre": "Sebastian Huaman",
+            "rol": "Incorporación prevista para el trabajo restante; fecha no especificada",
+            "fechaIncorporacionConfirmada": null
+          }
+        ],
+        "personasRequeridas": 2,
+        "indicadores": [
+          {
+            "concepto": "Expedientes FAENF",
+            "valor": 12149,
+            "unidad": "expedientes"
+          },
+          {
+            "concepto": "Hojas pendientes según plan",
+            "valor": 564000,
+            "unidad": "hojas"
+          },
+          {
+            "concepto": "Cajas de archivos",
+            "valor": 141,
+            "unidad": "cajas"
+          },
+          {
+            "concepto": "Posgrado",
+            "valor": 68,
+            "unidad": "cajas"
+          },
+          {
+            "concepto": "Pregrado",
+            "valor": 73,
+            "unidad": "cajas"
+          },
+          {
+            "concepto": "Promedio por persona",
+            "valor": 1080,
+            "unidad": "hojas/día"
+          },
+          {
+            "concepto": "Productividad conjunta",
+            "valor": 2160,
+            "unidad": "hojas/día"
+          }
+        ],
+        "observaciones": [
+          "Es el mismo proyecto del dashboard de Enfermería: no duplicar. El inicio 20/10/2026 está consignado en el Word; no prueba por sí solo el día exacto de producción. La incorporación de Sebastian no tiene fecha. 564.000/2.160 = 261,11 días a cuota conjunta; conservar 274 días laborables declarados. No restar las hojas históricas a las hojas pendientes del Word."
+        ],
+        "tablaOriginal": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes de FAENF",
+            "12149"
+          ],
+          [
+            "Hojas pendientes ",
+            "564000"
+          ],
+          [
+            "Cajas de Archivos",
+            "141 cajas"
+          ],
+          [
+            "Posgrado",
+            "68 cajas"
+          ],
+          [
+            "Pregrado",
+            "73 cajas"
+          ],
+          [
+            "Personal asignado",
+            "2 personas (Adriana - Estuvo avanzado en octubre y noviembre)\nSebastian- Se acoplara para el avance de lo restante junto con Adriana."
+          ],
+          [
+            "Promedio por persona",
+            "1080 hojas/día"
+          ],
+          [
+            "Productividad conjunta",
+            "2160 hojas/día"
+          ],
+          [
+            "Duración estimada",
+            "274 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "20 octubre de 2026"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "25 de noviembre de 2027"
+          ]
+        ],
+        "estado": "En ejecución",
+        "proyectoRef": "#digitalizacion-enfermeria",
+        "avanceRealRef": {
+          "archivo": "datos-digitalizacion-enfermeria.json",
+          "ruta": "resumen.total",
+          "numerador": "digitalizados",
+          "denominador": "expedientes",
+          "unidad": "expedientes"
+        },
+        "avanceRealReferencia": 14.23985513210964
+      },
+      {
+        "id": "plan-03",
+        "numero": 3,
+        "titulo": "Unificación de expedientes pregrado y posgrado FAMEE (alumnos) + unificación de cargos",
+        "categoria": "calendarizada",
+        "inicioPlan": "2027-04-28",
+        "finEstimado": "2027-05-28",
+        "duracionDiasLaborablesDeclarada": 22,
+        "responsables": [
+          {
+            "nombre": "Adriana Leonardo",
+            "rol": "Asignación según plan",
+            "fechaIncorporacionConfirmada": null
+          }
+        ],
+        "personasRequeridas": 1,
+        "indicadores": [
+          {
+            "concepto": "Expedientes de alumnos por unificar",
+            "valor": 2567,
+            "unidad": "expedientes"
+          },
+          {
+            "concepto": "Promedio por persona",
+            "valor": 116,
+            "unidad": "hojas/día"
+          },
+          {
+            "concepto": "Productividad mensual",
+            "valor": 2567,
+            "unidad": "hojas/mes"
+          }
+        ],
+        "observaciones": [
+          "Las unidades de expedientes y hojas son distintas; mantener ambas como declara el Word. Posible solapamiento de asignaciones de Adriana con FAENF."
+        ],
+        "tablaOriginal": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes de alumnos por unificar",
+            "2567"
+          ],
+          [
+            "Personal asignado",
+            "1 personas (Adriana) "
+          ],
+          [
+            "Promedio por persona",
+            "116 hojas/día"
+          ],
+          [
+            "Productividad mensual",
+            "2567 hojas/mes"
+          ],
+          [
+            "Duración estimada",
+            "22 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "28 de abril de 2027"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "28 de mayo de 2027"
+          ]
+        ],
+        "estado": "Programada",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-04",
+        "numero": 4,
+        "titulo": "Unificación de expedientes docentes FAMEE",
+        "categoria": "calendarizada",
+        "inicioPlan": "2027-04-28",
+        "finEstimado": "2027-05-18",
+        "duracionDiasLaborablesDeclarada": 15,
+        "responsables": [],
+        "personasRequeridas": 1,
+        "indicadores": [
+          {
+            "concepto": "Expedientes de docentes por unificar",
+            "valor": 877,
+            "unidad": "expedientes"
+          },
+          {
+            "concepto": "Promedio por persona",
+            "valor": 116,
+            "unidad": "hojas/día"
+          },
+          {
+            "concepto": "Productividad mensual",
+            "valor": 2567,
+            "unidad": "hojas/mes"
+          }
+        ],
+        "observaciones": [
+          "Personal pendiente de asignación. No convertir hojas en expedientes."
+        ],
+        "tablaOriginal": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes de docentes por unificar",
+            "877"
+          ],
+          [
+            "Personal asignado",
+            "1 personas (Pendiente)"
+          ],
+          [
+            "Promedio por persona",
+            "116 hojas/día"
+          ],
+          [
+            "Productividad mensual",
+            "2567 hojas/mes"
+          ],
+          [
+            "Duración estimada",
+            "15 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "28 de abril de 2027"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "18 de mayo de 2027"
+          ]
+        ],
+        "estado": "Programada · responsable por asignar",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-05",
+        "numero": 5,
+        "titulo": "Unificación de expedientes administrativos e inventario documental y propuesta para eliminación FAEN — I etapa",
+        "categoria": "calendarizada",
+        "inicioPlan": "2027-04-28",
+        "finEstimado": "2027-08-31",
+        "duracionDiasLaborablesDeclarada": 77,
+        "responsables": [],
+        "personasRequeridas": 1,
+        "indicadores": [
+          {
+            "concepto": "Expedientes administrativos FAEN",
+            "valor": 373,
+            "unidad": "expedientes"
+          },
+          {
+            "concepto": "Hojas pendientes",
+            "valor": 68977,
+            "unidad": "hojas"
+          },
+          {
+            "concepto": "Producción por persona",
+            "valor": 5,
+            "unidad": "expedientes/día"
+          },
+          {
+            "concepto": "Producción en hojas e inventario",
+            "valor": 925,
+            "unidad": "hojas/día"
+          },
+          {
+            "concepto": "Productividad mensual",
+            "valor": 20350,
+            "unidad": "hojas/mes"
+          }
+        ],
+        "observaciones": [
+          "Personal pendiente de asignación. Conservar sigla FAEN del Word."
+        ],
+        "tablaOriginal": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes Administrativos FAEN",
+            "373 "
+          ],
+          [
+            "Hojas pendientes ",
+            "68977"
+          ],
+          [
+            "Personal asignado",
+            "1 persona (Pendiente)"
+          ],
+          [
+            "Producción por persona",
+            "5 expedientes /día"
+          ],
+          [
+            "Producción en hojas e inventario",
+            "925 hojas/día"
+          ],
+          [
+            "Productividad mensual",
+            "20350 hojas/mes"
+          ],
+          [
+            "Duración estimada",
+            "77 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "28 de abril de 2027"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "31 de agosto de 2027"
+          ]
+        ],
+        "estado": "Programada · responsable por asignar",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-06",
+        "numero": 6,
+        "titulo": "Unificación de legajos",
+        "categoria": "sin_calendarizar",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [
+          {
+            "concepto": "Medicina pregrado",
+            "valor": 180,
+            "unidad": "legajos"
+          },
+          {
+            "concepto": "Enfermería pregrado",
+            "valor": 4000,
+            "unidad": "legajos"
+          },
+          {
+            "concepto": "Estomatología pregrado",
+            "valor": 128,
+            "unidad": "legajos"
+          },
+          {
+            "concepto": "Total calculado",
+            "valor": 4308,
+            "unidad": "legajos"
+          }
+        ],
+        "observaciones": [
+          "Unificar documentación y cargar al Imaging Soft. Duración estimada: 2 semanas; no se especifica si son laborables. Los periodos son documentales, no fechas de ejecución."
+        ],
+        "tablaOriginal": null,
+        "estado": "Por calendarizar",
+        "duracionDeclarada": "2 semanas",
+        "desglose": [
+          {
+            "facultad": "Medicina",
+            "nivel": "Pregrado",
+            "cantidad": 180,
+            "periodoDocumental": "Mayo–setiembre 2026"
+          },
+          {
+            "facultad": "Enfermería",
+            "nivel": "Pregrado",
+            "cantidad": 4000,
+            "periodoDocumental": "Enero–setiembre 2026"
+          },
+          {
+            "facultad": "Estomatología",
+            "nivel": "Pregrado",
+            "cantidad": 128,
+            "periodoDocumental": "Enero–setiembre 2026"
+          }
+        ],
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-07",
+        "numero": 7,
+        "titulo": "Digitalización de sílabos de Estomatología",
+        "categoria": "sin_calendarizar",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [
+          {
+            "concepto": "Ítems de alumnos y cursos (último departamento mencionado)",
+            "valor": 275,
+            "unidad": "ítems"
+          },
+          {
+            "concepto": "Cajas archivísticas por escanear",
+            "valor": 18,
+            "unidad": "cajas"
+          },
+          {
+            "concepto": "Documentación variada",
+            "valor": 161,
+            "unidad": "ítems"
+          }
+        ],
+        "observaciones": [
+          "No sumar los 275 y 161 ítems: la fuente no establece si los universos se solapan."
+        ],
+        "tablaOriginal": null,
+        "estado": "Por calendarizar",
+        "departamentos": [
+          "Departamento de Clínica Estomatológica",
+          "Departamento Académico de Odontología Social",
+          "Departamento Académico de Medicina y Cirugía Bucomaxilofacial",
+          "Departamento Académico de Estomatología del Niño y del Adolescente"
+        ],
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-08",
+        "numero": 8,
+        "titulo": "Digitalización y digitación de sílabos de Enfermería — Pregrado Convenio",
+        "categoria": "sin_calendarizar",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [
+          {
+            "concepto": "Sílabos",
+            "valor": 339,
+            "unidad": "sílabos"
+          },
+          {
+            "concepto": "Sílabos ubicados",
+            "valor": 27,
+            "unidad": "sílabos"
+          },
+          {
+            "concepto": "Por ubicar (calculado)",
+            "valor": 312,
+            "unidad": "sílabos"
+          },
+          {
+            "concepto": "Localización documental (calculada)",
+            "valor": 7.964601769911504,
+            "unidad": "%"
+          }
+        ],
+        "observaciones": [
+          "La localización no representa avance de digitalización."
+        ],
+        "tablaOriginal": null,
+        "estado": "Por calendarizar",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-09",
+        "numero": 9,
+        "titulo": "Búsqueda de planes de estudio de posgrado desde 1998",
+        "categoria": "propuesta",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [],
+        "observaciones": [
+          "No se tiene datos establecidos. 1998 es alcance documental, no inicio de ejecución."
+        ],
+        "tablaOriginal": null,
+        "estado": "Propuesta",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-10",
+        "numero": 10,
+        "titulo": "Inventario y subida al sistema de convenios UPCH correspondientes a FAMED, FAEST y FAENF",
+        "categoria": "propuesta",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [],
+        "observaciones": [
+          "No se tiene datos establecidos."
+        ],
+        "tablaOriginal": null,
+        "estado": "Propuesta",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-11",
+        "numero": 11,
+        "titulo": "Digitalización y unificación síncrona",
+        "categoria": "propuesta",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [
+          {
+            "nombre": "Yesely",
+            "rol": "Propuesta a consultar; no asignación confirmada",
+            "fechaIncorporacionConfirmada": null
+          },
+          {
+            "nombre": "Adriana Leonardo",
+            "rol": "Propuesta a consultar; no asignación confirmada",
+            "fechaIncorporacionConfirmada": null
+          }
+        ],
+        "personasRequeridas": null,
+        "indicadores": [],
+        "observaciones": [
+          "Propuesta a consultar con Yesely y Adriana."
+        ],
+        "tablaOriginal": null,
+        "estado": "Propuesta a consultar",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-12",
+        "numero": 12,
+        "titulo": "Creación de expedientes de alumnos nuevos de tres facultades desde 2021, por año",
+        "categoria": "propuesta",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [],
+        "observaciones": [
+          "No se tiene datos establecidos. 2021 es alcance documental, no inicio de ejecución."
+        ],
+        "tablaOriginal": null,
+        "estado": "Propuesta",
+        "avanceRealReferencia": null
+      },
+      {
+        "id": "plan-13",
+        "numero": 13,
+        "titulo": "Reorganización de la distribución documentaria en Enfermería",
+        "categoria": "propuesta",
+        "inicioPlan": null,
+        "finEstimado": null,
+        "duracionDiasLaborablesDeclarada": null,
+        "responsables": [],
+        "personasRequeridas": null,
+        "indicadores": [],
+        "observaciones": [
+          "No se tiene datos establecidos."
+        ],
+        "tablaOriginal": null,
+        "estado": "Propuesta",
+        "avanceRealReferencia": null
+      }
+    ],
+    "fuenteOriginal": [
+      {
+        "tipo": "parrafo",
+        "texto": "ETAPA 1 (Toda esta etapa ya tiene establecido en tiempos)\n\nCRÓNOGRAMA DE ACTIVIDADES DIGITADORAS"
+      },
+      {
+        "tipo": "tabla",
+        "filas": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Sílabos de Medicina  pendientes de digitación",
+            "597"
+          ],
+          [
+            "Hojas pendientes ",
+            "7,173"
+          ],
+          [
+            "Personal asignado",
+            "3 personas\n(Klaudia-Yomira-Grace)"
+          ],
+          [
+            "Promedio por persona",
+            "26 hojas/día"
+          ],
+          [
+            "Productividad conjunta",
+            "78 hojas/día"
+          ],
+          [
+            "Duración estimada",
+            "98 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "04 diciembre de 2026"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "27 de abril de 2027"
+          ]
+        ]
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES DIGITALIZACIÓN DE EXPEDIENTES FAENF"
+      },
+      {
+        "tipo": "tabla",
+        "filas": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes de FAENF",
+            "12149"
+          ],
+          [
+            "Hojas pendientes ",
+            "564000"
+          ],
+          [
+            "Cajas de Archivos",
+            "141 cajas"
+          ],
+          [
+            "Posgrado",
+            "68 cajas"
+          ],
+          [
+            "Pregrado",
+            "73 cajas"
+          ],
+          [
+            "Personal asignado",
+            "2 personas (Adriana - Estuvo avanzado en octubre y noviembre)\nSebastian- Se acoplara para el avance de lo restante junto con Adriana."
+          ],
+          [
+            "Promedio por persona",
+            "1080 hojas/día"
+          ],
+          [
+            "Productividad conjunta",
+            "2160 hojas/día"
+          ],
+          [
+            "Duración estimada",
+            "274 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "20 octubre de 2026"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "25 de noviembre de 2027"
+          ]
+        ]
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES UNIFICACIÓN DE EXPEDIENTES PREGRADO POSGRADO FAMEE (Alumnos) + UNIFICACION DE CARGOS"
+      },
+      {
+        "tipo": "tabla",
+        "filas": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes de alumnos por unificar",
+            "2567"
+          ],
+          [
+            "Personal asignado",
+            "1 personas (Adriana) "
+          ],
+          [
+            "Promedio por persona",
+            "116 hojas/día"
+          ],
+          [
+            "Productividad mensual",
+            "2567 hojas/mes"
+          ],
+          [
+            "Duración estimada",
+            "22 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "28 de abril de 2027"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "28 de mayo de 2027"
+          ]
+        ]
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "(PENDIENTE POR ESTABLECER A PERSONAL ASIGNADO)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES UNIFICACIÓN DE EXPEDIENTES DOCENTES FAMEE"
+      },
+      {
+        "tipo": "tabla",
+        "filas": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes de docentes por unificar",
+            "877"
+          ],
+          [
+            "Personal asignado",
+            "1 personas (Pendiente)"
+          ],
+          [
+            "Promedio por persona",
+            "116 hojas/día"
+          ],
+          [
+            "Productividad mensual",
+            "2567 hojas/mes"
+          ],
+          [
+            "Duración estimada",
+            "15 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "28 de abril de 2027"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "18 de mayo de 2027"
+          ]
+        ]
+      },
+      {
+        "tipo": "parrafo",
+        "texto": " CRÓNOGRAMA DE ACTIVIDADES UNIFICACIÓN DE EXPEDIENTES ADMINISTRATIVOS E INVENTARIO DOCUMENTAL Y PROPUESTA PARA ELIMINACIÓN FAEN I ÉTAPA"
+      },
+      {
+        "tipo": "tabla",
+        "filas": [
+          [
+            "Concepto",
+            "Dato actualizado"
+          ],
+          [
+            "Expedientes Administrativos FAEN",
+            "373 "
+          ],
+          [
+            "Hojas pendientes ",
+            "68977"
+          ],
+          [
+            "Personal asignado",
+            "1 persona (Pendiente)"
+          ],
+          [
+            "Producción por persona",
+            "5 expedientes /día"
+          ],
+          [
+            "Producción en hojas e inventario",
+            "925 hojas/día"
+          ],
+          [
+            "Productividad mensual",
+            "20350 hojas/mes"
+          ],
+          [
+            "Duración estimada",
+            "77 días laborables"
+          ],
+          [
+            "Fecha de inicio ",
+            "28 de abril de 2027"
+          ],
+          [
+            "Fecha estimada de culminación",
+            "31 de agosto de 2027"
+          ]
+        ]
+      },
+      {
+        "tipo": "parrafo",
+        "texto": " CRÓNOGRAMA DE ACTIVIDADES UNIFICACIÓN DE LEGAJOS"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Cantidades:"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "MEDICINA (PREGRADO):"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "180 de la fecha de Mayo -Setiembre 2026 "
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "ENFERMERIA (PREGRADO): "
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "4000 Enero - Setiembre 2026"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "ESTOMATOLOGIA (PREGRADO): "
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "128 Enero - Setiembre 2026"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Tiempo estimado para unificar la documentación y carga al Imaging Soft: 2 semanas"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES DIGITALIZACIÓN DE SILABOS ESTOMATOLOGIA"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Silabos ESTOMATOLOGÍA: La facultad de estomatología cuenta con estos departamentos: "
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Departamento de Clínica Estomatologica"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Departamento Académico de Odontología Social"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Departamento Académico de Medicina y Cirugía Bucomaxilofacial "
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Departamento Académico de Estomatología del Niño y del Adolescente (275 items de alumnos y cursos)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Por escanear 18 cajas archivísticas con 161 ítems. Son documentación variada de la facultad de estomatología."
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES DIGITALIZACIÓN Y DIGITACION DE SILABOS ENFEMERIA PREGRADO CONVENIO"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Cantidad de Sibalus : 339 silabus"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Cantidad de silabus ubicados: 27"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES Posgrado: Realizar la búsqueda de los planes de estudio desde 1998. (PROPUESTA)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "No se tiene DATOS ESTABLECIDOS "
+      },
+      {
+        "tipo": "parrafo",
+        "texto": " CRÓNOGRAMA DE ACTIVIDADES Inventario y subida al sistema de los convenios de la UPCH que compete a la FAMED FAEST FAENF (PROPUESTA)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "No se tiene DATOS ESTABLECIDOS"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": " CRÓNOGRAMA DE ACTIVIDADES Propuesta a consultar: DIGITALIZACION Y UNIFICACION SINCRONA (PROPUESTA)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "YESELY Y ADRIANA ."
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "CRÓNOGRAMA DE ACTIVIDADES Creación de expedientes a partir del 2021 de alumnos nuevos de 3 facultades (x año). (PROPUESTA)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "No se tiene DATOS ESTABLECIDOS"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "Reorganizar la distribución documentaria en Enfermeria (PROPUESTA)"
+      },
+      {
+        "tipo": "parrafo",
+        "texto": "NO SE TIENE DATOS ESTABLECIDOS"
+      }
+    ],
+    "notas": [
+      "La agrupación en tres categorías es editorial; no implica nuevas etapas aprobadas.",
+      "Capacitación archivística no consta en el nuevo Word.",
+      "No crear avance real para actividades sin reporte."
+    ]
+  },
+  "gantt": {
+    "id": "gantt",
+    "rangoInicial": {
+      "desde": "2026-10-01",
+      "hasta": "2027-12-31"
+    },
+    "historicoResoluciones": [
+      {
+        "id": "res-01",
+        "proyectoRef": "#proyectos",
+        "actividadId": 1,
+        "titulo": "Base de datos de las resoluciones de alumnos",
+        "responsables": [
+          "Yomira Diaz",
+          "Grace Guillen",
+          "Klaudia Talledo"
+        ],
+        "estado": "Culminada",
+        "avanceRealReferencia": 100,
+        "avanceRealRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 1,
+          "campo": "avance",
+          "unidad": "porcentaje"
+        },
+        "inicioOriginal": "26 de octubre",
+        "inicioVisualProvisional": "2026-10-26",
+        "finReal": null,
+        "duracionRealDias": null,
+        "anioConfirmado": false,
+        "hitos": [
+          {
+            "fechaOriginal": "26 de octubre",
+            "fechaVisualProvisional": "2026-10-26",
+            "anioConfirmado": false,
+            "tipo": "inicio",
+            "descripcion": "Inicio reportado"
+          },
+          {
+            "fechaOriginal": "26 de octubre",
+            "fechaVisualProvisional": "2026-10-26",
+            "anioConfirmado": false,
+            "tipo": "recepcion",
+            "descripcion": "Recepción de 2076 resoluciones; periodo documental 1998–2024",
+            "cantidad": 2076
+          },
+          {
+            "fechaOriginal": "4 de noviembre",
+            "fechaVisualProvisional": "2026-11-04",
+            "anioConfirmado": false,
+            "tipo": "recepcion",
+            "descripcion": "Recepción de 385 resoluciones; periodo documental 1998–2024",
+            "cantidad": 385
+          },
+          {
+            "fechaOriginal": "18 de noviembre",
+            "fechaVisualProvisional": "2026-11-18",
+            "anioConfirmado": false,
+            "tipo": "recepcion",
+            "descripcion": "Recepción de 6 resoluciones; periodo documental 1998–2024",
+            "cantidad": 6
+          },
+          {
+            "fechaOriginal": "30 de noviembre",
+            "fechaVisualProvisional": "2026-11-30",
+            "anioConfirmado": false,
+            "tipo": "recepcion",
+            "descripcion": "Recepción de 14 resoluciones; periodo documental 2025–2026",
+            "cantidad": 14
+          }
+        ],
+        "detalleRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 1
+        },
+        "nota": "2026 se usa solo como supuesto visual de contexto, no está expresamente indicado para estas fechas en el TXT. No hay fecha de culminación; los hitos no equivalen a fin real."
+      },
+      {
+        "id": "res-02",
+        "proyectoRef": "#proyectos",
+        "actividadId": 2,
+        "titulo": "Base de datos de las resoluciones de cronogramas de admisión",
+        "responsables": [
+          "Grace Guillen"
+        ],
+        "estado": "Culminada",
+        "avanceRealReferencia": 100,
+        "avanceRealRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 2,
+          "campo": "avance",
+          "unidad": "porcentaje"
+        },
+        "inicioOriginal": "4 de noviembre",
+        "inicioVisualProvisional": "2026-11-04",
+        "finReal": null,
+        "duracionRealDias": null,
+        "anioConfirmado": false,
+        "hitos": [
+          {
+            "fechaOriginal": "4 de noviembre",
+            "fechaVisualProvisional": "2026-11-04",
+            "anioConfirmado": false,
+            "tipo": "inicio",
+            "descripcion": "Inicio reportado"
+          },
+          {
+            "fechaOriginal": "4 de noviembre",
+            "fechaVisualProvisional": "2026-11-04",
+            "anioConfirmado": false,
+            "tipo": "recepcion",
+            "descripcion": "Recepción de 1936 resoluciones; periodo documental 2015–2024",
+            "cantidad": 1936
+          },
+          {
+            "fechaOriginal": "17 de noviembre",
+            "fechaVisualProvisional": "2026-11-17",
+            "anioConfirmado": false,
+            "tipo": "inicio_subactividad",
+            "descripcion": "Inicio de digitación de cronogramas en Excel",
+            "responsable": "Grace Guillen"
+          },
+          {
+            "fechaOriginal": "30 de noviembre",
+            "fechaVisualProvisional": "2026-11-30",
+            "anioConfirmado": false,
+            "tipo": "recepcion",
+            "descripcion": "Recepción de 27 resoluciones; periodo documental 2025–2027",
+            "cantidad": 27
+          }
+        ],
+        "detalleRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 2
+        },
+        "nota": "2026 se usa solo como supuesto visual de contexto, no está expresamente indicado para estas fechas en el TXT. No hay fecha de culminación; los hitos no equivalen a fin real."
+      },
+      {
+        "id": "res-03",
+        "proyectoRef": "#proyectos",
+        "actividadId": 3,
+        "titulo": "Digitación de registros de resoluciones de admisión y reincorporación por modalidades específicas",
+        "responsables": [
+          "Klaudia Talledo",
+          "Sebastian Huaman",
+          "Grace Guillen",
+          "Yomira Diaz"
+        ],
+        "estado": "Culminada",
+        "avanceRealReferencia": 100,
+        "avanceRealRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 3,
+          "campo": "avance",
+          "unidad": "porcentaje"
+        },
+        "inicioOriginal": "30 de octubre",
+        "inicioVisualProvisional": "2026-10-30",
+        "finReal": null,
+        "duracionRealDias": null,
+        "anioConfirmado": false,
+        "hitos": [
+          {
+            "fechaOriginal": "30 de octubre",
+            "fechaVisualProvisional": "2026-10-30",
+            "anioConfirmado": false,
+            "tipo": "inicio",
+            "descripcion": "Inicio reportado"
+          },
+          {
+            "fechaOriginal": "30 de octubre",
+            "fechaVisualProvisional": "2026-10-30",
+            "anioConfirmado": false,
+            "tipo": "inicio_responsable",
+            "descripcion": "Inicio de digitación: Klaudia Talledo (2014–2024)",
+            "responsable": "Klaudia Talledo"
+          },
+          {
+            "fechaOriginal": "30 de octubre",
+            "fechaVisualProvisional": "2026-10-30",
+            "anioConfirmado": false,
+            "tipo": "inicio_subactividad",
+            "descripcion": "Inicio del consolidado",
+            "responsable": "Yomira Diaz"
+          },
+          {
+            "fechaOriginal": "10 de noviembre",
+            "fechaVisualProvisional": "2026-11-10",
+            "anioConfirmado": false,
+            "tipo": "inicio_responsable",
+            "descripcion": "Inicio de digitación: Sebastian Huaman (1998–2010 y 2013)",
+            "responsable": "Sebastian Huaman"
+          },
+          {
+            "fechaOriginal": "20 de noviembre",
+            "fechaVisualProvisional": "2026-11-20",
+            "anioConfirmado": false,
+            "tipo": "inicio_responsable",
+            "descripcion": "Inicio de digitación: Yomira Diaz (2011)",
+            "responsable": "Yomira Diaz"
+          },
+          {
+            "fechaOriginal": "24 de noviembre",
+            "fechaVisualProvisional": "2026-11-24",
+            "anioConfirmado": false,
+            "tipo": "inicio_responsable",
+            "descripcion": "Inicio de digitación: Grace Guillen (2012)",
+            "responsable": "Grace Guillen"
+          }
+        ],
+        "detalleRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 3
+        },
+        "nota": "2026 se usa solo como supuesto visual de contexto, no está expresamente indicado para estas fechas en el TXT. No hay fecha de culminación; los hitos no equivalen a fin real."
+      },
+      {
+        "id": "res-04",
+        "proyectoRef": "#proyectos",
+        "actividadId": 4,
+        "titulo": "Lista de internos 2026 – ENF – MED – TEC. MED – ESTM",
+        "responsables": [
+          "Yomira Diaz"
+        ],
+        "estado": "Culminada",
+        "avanceRealReferencia": 100,
+        "avanceRealRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 4,
+          "campo": "avance",
+          "unidad": "porcentaje"
+        },
+        "inicioOriginal": "18 de noviembre",
+        "inicioVisualProvisional": "2026-11-18",
+        "finReal": null,
+        "duracionRealDias": null,
+        "anioConfirmado": false,
+        "hitos": [
+          {
+            "fechaOriginal": "18 de noviembre",
+            "fechaVisualProvisional": "2026-11-18",
+            "anioConfirmado": false,
+            "tipo": "inicio",
+            "descripcion": "Inicio reportado"
+          }
+        ],
+        "detalleRef": {
+          "archivo": "datos-proyecto-resoluciones-v3.json",
+          "actividadId": 4
+        },
+        "nota": "2026 se usa solo como supuesto visual de contexto, no está expresamente indicado para estas fechas en el TXT. No hay fecha de culminación; los hitos no equivalen a fin real."
+      }
+    ],
+    "actividadFAENFRef": "plan-02",
+    "produccionMensualFAENF": [
+      {
+        "mesOriginal": "Octubre",
+        "mesVisualContextual": "2026-10",
+        "precision": "mes",
+        "fundamentoAnio": "Word: Adriana avanzó en octubre y noviembre; inicio consignado 20/10/2026. Excel mensual sin año explícito. Vinculación contextual, no confirmación independiente del año de cada registro.",
+        "responsable": "Adriana Leonardo",
+        "nivel": "Posgrado",
+        "produccionFuente": {
+          "Mes": "Octubre",
+          "Expedientes escaneados": 345,
+          "Hojas escaneadas": 6844,
+          "Cajas procesadas reportadas": null,
+          "Hojas por expediente": 19.83768115942029,
+          "% de producción acumulada": 0.36663124335812963,
+          "Expedientes acumulados": 345,
+          "Hojas acumuladas": 6844,
+          "% del inventario Posgrado": 0.0567154364622719,
+          "Observación": "Cajas no informadas."
+        }
+      },
+      {
+        "mesOriginal": "Noviembre",
+        "mesVisualContextual": "2026-11",
+        "precision": "mes",
+        "fundamentoAnio": "Word: Adriana avanzó en octubre y noviembre; inicio consignado 20/10/2026. Excel mensual sin año explícito. Vinculación contextual, no confirmación independiente del año de cada registro.",
+        "responsable": "Adriana Leonardo",
+        "nivel": "Posgrado",
+        "produccionFuente": {
+          "Mes": "Noviembre",
+          "Expedientes escaneados": 596,
+          "Hojas escaneadas": 7122,
+          "Cajas procesadas reportadas": 48,
+          "Hojas por expediente": 11.949664429530202,
+          "% de producción acumulada": 0.6333687566418703,
+          "Expedientes acumulados": 941,
+          "Hojas acumuladas": 13966,
+          "% del inventario Posgrado": 0.15469340785796482,
+          "Observación": "48 cajas, según ubicación del dato en el reporte."
+        }
+      }
+    ],
+    "resumenFAENFReferencia": {
+      "expedientes": 12149,
+      "digitalizados": 1730,
+      "pendientes": 10419,
+      "avance": 0.14239855132109638,
+      "fraccionPendiente": 0.8576014486789036,
+      "cajasIM": 141,
+      "cajasCompletas": 13,
+      "cajasParciales": 8,
+      "cajasSinIniciar": 120,
+      "cajasConDigitalizados": 21,
+      "cajasPendientes": 128,
+      "avanceCajasCompletas": 0.09219858156028368
+    },
+    "cronologiaResolucionesFuente": [
+      {
+        "fecha": "26 de octubre",
+        "detalle": "Recepción de 2.076 resoluciones de alumnos e inicio de organización."
+      },
+      {
+        "fecha": "30 de octubre",
+        "detalle": "Inicio de digitación de Klaudia Talledo y del consolidado a cargo de Yomira Diaz."
+      },
+      {
+        "fecha": "4 de noviembre",
+        "detalle": "Recepción de 385 resoluciones de alumnos y 1.936 de cronogramas; inicio de organización de cronogramas."
+      },
+      {
+        "fecha": "10 de noviembre",
+        "detalle": "Inicio de digitación de Sebastian Huaman."
+      },
+      {
+        "fecha": "17 de noviembre",
+        "detalle": "Inicio de digitación de cronogramas en Excel por Grace Guillen."
+      },
+      {
+        "fecha": "18 de noviembre",
+        "detalle": "Recepción de 6 resoluciones de alumnos e inicio del cotejo de internos por Yomira Diaz."
+      },
+      {
+        "fecha": "20 de noviembre",
+        "detalle": "Inicio de digitación del año 2011 por Yomira Diaz."
+      },
+      {
+        "fecha": "24 de noviembre",
+        "detalle": "Inicio de digitación del año 2012 por Grace Guillen."
+      },
+      {
+        "fecha": "30 de noviembre",
+        "detalle": "Recepción de 14 resoluciones de alumnos y 27 de cronogramas."
+      }
+    ],
+    "idsPlanCalendarizado": [
+      "plan-01",
+      "plan-02",
+      "plan-03",
+      "plan-04",
+      "plan-05"
+    ],
+    "idsSinBarraTemporal": [
+      "plan-06",
+      "plan-07",
+      "plan-08",
+      "plan-09",
+      "plan-10",
+      "plan-11",
+      "plan-12",
+      "plan-13"
+    ],
+    "alertas": [
+      {
+        "id": "solapamiento-adriana",
+        "tipo": "solapamiento_potencial",
+        "responsable": "Adriana Leonardo",
+        "actividades": [
+          "plan-02",
+          "plan-03"
+        ],
+        "inicio": "2027-04-28",
+        "fin": "2027-05-28",
+        "detalle": "Adriana está prevista en ambos proyectos. No se especifica distribución horaria, pausa, reemplazo ni dedicación; validar capacidad antes de reprogramar."
+      },
+      {
+        "id": "personal-por-asignar",
+        "tipo": "asignacion_pendiente",
+        "actividades": [
+          "plan-04",
+          "plan-05"
+        ],
+        "inicio": "2027-04-28",
+        "detalle": "Dos actividades simultáneas requieren una persona cada una; no se han definido nombres."
+      },
+      {
+        "id": "incorporacion-sebastian",
+        "tipo": "fecha_no_definida",
+        "actividades": [
+          "plan-02"
+        ],
+        "detalle": "Sebastian se incorporará al trabajo restante, pero no se indica fecha ni dedicación."
+      },
+      {
+        "id": "duraciones-declaradas",
+        "tipo": "criterio",
+        "detalle": "Conservar días laborables y fechas del Word; no recalcular por calendario de feriados no confirmado. Las cuotas simples no reproducen necesariamente las duraciones."
+      },
+      {
+        "id": "unidades",
+        "tipo": "criterio",
+        "detalle": "En actividades 3 y 4, la carga está en expedientes y la productividad en hojas; no deducir días a partir de unidades no equivalentes."
+      }
+    ],
+    "criterios": [
+      "Representar hitos históricos de resoluciones; no inventar cierres ni duración. 2026 es supuesto visual explícito y reversible.",
+      "FAENF: una sola fila principal con barra planificada, avance por expedientes (no por tiempo), hitos mensuales separados.",
+      "Las fechas planificadas no son fechas reales. No deducir progreso físico de tiempo transcurrido.",
+      "Las 8 iniciativas sin fechas quedan en lista sin barras.",
+      "Mostrar avance real desconocido como No reportado, no 0%.",
+      "Las cantidades documentales históricas no son fechas de ejecución.",
+      "No generar dependencias ni ruta crítica no confirmadas.",
+      "Leer el avance de los JSON existentes en ejecución; las referencias incluidas son una instantánea de control, no otro inventario."
+    ]
+  }
+}

@@ -33,7 +33,7 @@
   font-size: 7px;
 }
 
-/* ---------- FLUJO 07 · PROYECTO 01 · BÚSQUEDA HISTÓRICA ---------- */
+/* ---------- PROYECTO 01 · BÚSQUEDA HISTÓRICA ---------- */
 .project-card--detail { padding: 16px; }
 .project-detail { margin-top: 13px; display: flex; flex-direction: column; gap: 12px; }
 .project-card--detail .project-head,

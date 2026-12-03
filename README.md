@@ -1,6 +1,6 @@
 # Flujograma Archivo UPCH
 
-Mapa interactivo de los siete procesos del Área de Archivo de la Universidad Peruana Cayetano Heredia. Incluye responsables, sistemas, rutas de decisión, proyectos, filtros y detalles de los pasos.
+Mapa interactivo de los seis flujos operativos del Área de Archivo de la Universidad Peruana Cayetano Heredia. Incluye responsables, sistemas, rutas de decisión, filtros y detalles de los pasos. Los proyectos especiales tienen su propia sección entre el mapa y el Plan de Trabajo 2027.
 
 HTML5, CSS3 y JavaScript con ES Modules nativos. No requiere compilación ni dependencias de producción. Conserva las fuentes de Google Fonts e iconos de Font Awesome mediante los enlaces CDN originales.
 
@@ -35,7 +35,7 @@ js/
   data/
     people.js                Personas, roles, colores y descripciones
     systems.js               Sistemas documentales
-    flows.js                 Procesos, siete flujos y bloque FAENF compartido
+    flows.js                 Seis flujos operativos, bloque FAENF y proyectos especiales
     catalog.js               Índice de pasos y contadores derivados
   components/
     visuals.js               Avatares, sistemas y estados reutilizables
@@ -79,7 +79,7 @@ Node.js 22 o posterior para las pruebas de datos, sin instalar paquetes:
 npm test
 ```
 
-Comprueban siete flujos, unicidad y referencias de pasos, catálogos, todas las combinaciones individuales de proceso/persona/sistema y huellas SHA-256 de los contenidos conservados, además de las novedades autorizadas del Plan 2027, organigrama y Proyecto 01.
+Comprueban seis flujos operativos, su clasificación, unicidad y referencias de pasos, catálogos, combinaciones de proceso/persona/sistema y huellas SHA-256 de los contenidos conservados. También verifican el Plan 2027, el organigrama y los proyectos especiales.
 
 Para pruebas en navegador, instalar dependencias de desarrollo:
 

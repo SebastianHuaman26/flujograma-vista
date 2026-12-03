@@ -9,7 +9,7 @@ function projectHead(project) {
     <span class="project-icon" aria-hidden="true"><i class="fa-solid ${esc(project.icon)}"></i></span>
     <div class="project-copy">
       <span class="project-tag">${esc(project.tag)} · ${esc(project.status)}</span>
-      <h4 class="project-title">${esc(project.name)}</h4>
+      <h3 class="project-title">${esc(project.name)}</h3>
       <p class="project-desc">${esc(project.description)}</p>
     </div>
     <div class="project-time">
@@ -183,10 +183,4 @@ function renderProjectDetail(project) {
   </article>`;
 }
 
-function renderProjects(flow) {
-  return `<div class="project-grid">
-    ${flow.projects.map(project => (project.detail ? renderProjectDetail(project) : renderProjectCompact(project))).join('')}
-  </div>`;
-}
-
-export { projectHead, projectMeta, projectScope, projectCoverage, projectFoot, renderProjectProgress, renderProjectLane, renderProjectExtra, renderProjectCompact, renderProjectDetail, renderProjects };
+export { projectHead, projectMeta, projectScope, projectCoverage, projectFoot, renderProjectProgress, renderProjectLane, renderProjectExtra, renderProjectCompact, renderProjectDetail };

@@ -314,6 +314,8 @@
     /* ---------- SECTION / WORKSPACE ---------- */
     .flows-section { padding-top: 46px; scroll-margin-top: 86px; }
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; flex-wrap: wrap; margin-bottom: 22px; }
+    .section-head--document-link > div { flex: 1 1 30rem; min-width: 0; }
+    .section-head--document-link > .project-link { flex: 0 0 auto; margin-inline-start: auto; }
     .section-eyebrow { display: inline-flex; align-items: center; gap: 7px; color: color-mix(in srgb, var(--red) 72%, var(--ink)); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
     .section-eyebrow::before { content: ''; width: 15px; height: 1px; background: var(--red); }
     .section-head h2 { margin-top: 8px; font-size: clamp(1.65rem, 2.9vw, 2.15rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
@@ -639,6 +641,7 @@
     .digit-footer i { color: var(--tone, var(--red)); font-size: 10px; }
 
     /* ---------- PROJECTS ---------- */
+    .container.projects-section { padding-top: 46px; scroll-margin-top: 90px; }
     .project-grid { display: grid; gap: 11px; }
     .project-card {
       border: 1px solid var(--line); border-radius: 15px; background: #fff; padding: 15px;
@@ -647,16 +650,16 @@
     .project-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tone, var(--red)); }
     .project-card:hover { border-color: #DCD5C7; box-shadow: 0 14px 32px -30px rgba(23,25,20,.55); }
     .project-card.is-muted { opacity: .34; filter: saturate(.35); }
-    #flujo-7 .project-card--soft-muted {
+    #proyectos .project-card--soft-muted {
       opacity: .34; filter: saturate(.35);
       transition: opacity .2s ease, filter .2s ease;
     }
-    #flujo-7 .project-card--soft-muted:hover { opacity: .66; filter: saturate(.70); }
-    #flujo-7 .project-card--soft-muted:focus-within { opacity: 1; filter: saturate(1); }
+    #proyectos .project-card--soft-muted:hover { opacity: .66; filter: saturate(.70); }
+    #proyectos .project-card--soft-muted:focus-within { opacity: 1; filter: saturate(1); }
     @media (prefers-reduced-motion: reduce) {
-      #flujo-7 .project-card--soft-muted { transition: none; }
+      #proyectos .project-card--soft-muted { transition: none; }
     }
-    #flujo-7 .project-card[hidden] { display: none !important; }
+    #proyectos .project-card[hidden] { display: none !important; }
     .project-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     .project-icon { width: 34px; height: 34px; border-radius: 9px; flex: 0 0 auto; display: grid; place-items: center; background: #F7F4EC; color: var(--tone, var(--red)); border: 1px solid #EEE9DE; font-size: 11px; }
     .project-copy { flex: 1 1 320px; min-width: 0; }

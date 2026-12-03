@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FLOWS, PROCESS_OPTIONS, FAENF_SILABOS_LANE } from '../js/data/flows.js';
+import { FLOWS, PROCESS_OPTIONS, FAENF_SILABOS_LANE, SPECIAL_PROJECTS } from '../js/data/flows.js';
 import { PEOPLE } from '../js/data/people.js';
 import { SYSTEMS } from '../js/data/systems.js';
 import { STEP_MAP } from '../js/data/catalog.js';
@@ -8,13 +8,14 @@ import { filteredFlows, state } from '../js/services/filters.js';
 import { renderFlow } from '../js/components/flow-card.js';
 import { renderStepCard } from '../js/components/step-card.js';
 
-test('siete flujos, catálogos y referencias válidas', () => {
-  assert.deepEqual(FLOWS.map(f => f.n), [1, 2, 3, 4, 5, 6, 7]);
-  assert.equal(PROCESS_OPTIONS.length, 8);
+test('seis flujos operativos, catálogos y referencias válidas', () => {
+  assert.deepEqual(FLOWS.map(f => f.n), [1, 2, 3, 4, 5, 6]);
+  assert.equal(PROCESS_OPTIONS.length, 7);
   assert.ok(FAENF_SILABOS_LANE);
-  const ids = FLOWS.flatMap(f => (f.steps || []).map(s => s.id));
+  const sources = [...FLOWS, SPECIAL_PROJECTS];
+  const ids = sources.flatMap(f => (f.steps || []).map(s => s.id));
   assert.equal(new Set(ids).size, ids.length);
-  for (const f of FLOWS) {
+  for (const f of sources) {
     f.people.forEach(id => assert.ok(PEOPLE[id], id));
     f.systems.forEach(id => assert.ok(SYSTEMS[id], id));
     for (const s of f.steps || []) {
@@ -32,10 +33,11 @@ test('siete flujos, catálogos y referencias válidas', () => {
       else references(child);
     }
   }
-  references(FLOWS);
+  references(sources);
 });
 
 test('filtros individuales y todas las combinaciones de proceso, persona y sistema', () => {
+  state.flowStatus = 'all';
   for (const process of PROCESS_OPTIONS.map(p => p.value)) {
     for (const person of [null, ...Object.keys(PEOPLE)]) {
       for (const system of [null, ...Object.keys(SYSTEMS)]) {
@@ -48,16 +50,26 @@ test('filtros individuales y todas las combinaciones de proceso, persona y siste
     }
   }
   state.process = 'all'; state.people.clear(); state.systems.clear();
-  assert.equal(filteredFlows().length, 7);
+  assert.equal(filteredFlows().length, 6);
+  state.flowStatus = 'none';
 });
 
-test('Proyecto 02 atenuado por clase estable y Flujo 07 sin footer general', () => {
-  const flow7 = FLOWS.find(flow => flow.n === 7);
-  const project1 = flow7.projects[0];
-  const project2 = flow7.projects[1];
+test('clasificación de flujos activos e inactivos', t => {
+  const previousStatus = state.flowStatus;
+  t.after(() => { state.flowStatus = previousStatus; });
+
+  state.flowStatus = 'live';
+  assert.deepEqual(filteredFlows().map(flow => flow.n), [1, 2, 5]);
+
+  state.flowStatus = 'inactive';
+  assert.deepEqual(filteredFlows().map(flow => flow.n), [3, 4, 6]);
+});
+
+test('sección de proyectos sin tarjeta de flujo y Proyecto 02 atenuado', () => {
+  const [project1, project2] = SPECIAL_PROJECTS.projects;
   const project1Html = renderProjectDetail(project1);
   const project2Html = renderProjectCompact(project2);
-  const flow7Html = renderFlow(flow7);
+  const projectsHtml = renderDashboard(projectData);
   const flow1Html = renderFlow(FLOWS.find(flow => flow.n === 1));
   const css = readFileSync(new URL('../css/components.css', import.meta.url), 'utf8');
 
@@ -65,11 +77,13 @@ test('Proyecto 02 atenuado por clase estable y Flujo 07 sin footer general', () 
   assert.match(project2Html, /class="project-card project-card--soft-muted"/);
   assert.match(project1Html, /class="project-card project-card--detail"/);
   assert.doesNotMatch(project1Html, /project-card--soft-muted/);
-  assert.match(css, /#flujo-7 \.project-card--soft-muted\s*\{\s*opacity:\s*\.34;\s*filter:\s*saturate\(\.35\)/);
-  assert.match(css, /#flujo-7 \.project-card--soft-muted:hover\s*\{\s*opacity:\s*\.66;\s*filter:\s*saturate\(\.70\)/);
-  assert.match(css, /#flujo-7 \.project-card--soft-muted:focus-within\s*\{\s*opacity:\s*1;\s*filter:\s*saturate\(1\)/);
+  assert.match(css, /#proyectos \.project-card--soft-muted\s*\{\s*opacity:\s*\.34;\s*filter:\s*saturate\(\.35\)/);
+  assert.match(css, /#proyectos \.project-card--soft-muted:hover\s*\{\s*opacity:\s*\.66;\s*filter:\s*saturate\(\.70\)/);
+  assert.match(css, /#proyectos \.project-card--soft-muted:focus-within\s*\{\s*opacity:\s*1;\s*filter:\s*saturate\(1\)/);
   assert.match(css, /prefers-reduced-motion:\s*reduce[\s\S]*project-card--soft-muted\s*\{\s*transition:\s*none/);
-  assert.doesNotMatch(flow7Html, /flow-footer|Proyecto 01: avance global calculado/);
+  assert.doesNotMatch(projectsHtml, /flow-card|flow-footer|Flujo 07|Proyecto 01: avance global calculado/);
+  assert.match(projectsHtml, /role="tablist"/);
+  assert.doesNotMatch(projectsHtml, /78\.33%/);
   assert.match(flow1Html, /flow-footer/);
   assert.match(project1Html, /78\.33%/);
   assert.match(project1Html, /project-foot/);
@@ -77,9 +91,8 @@ test('Proyecto 02 atenuado por clase estable y Flujo 07 sin footer general', () 
 });
 
 test('asociaciones de Sebastian en Proyecto 01 y paso 3B', () => {
-  const flow7 = FLOWS.find(flow => flow.n === 7);
-  const project1 = flow7.projects[0];
-  const step3b = flow7.steps.find(step => step.id === 'f7s3b');
+  const project1 = SPECIAL_PROJECTS.projects[0];
+  const step3b = SPECIAL_PROJECTS.steps.find(step => step.id === 'f7s3b');
   const projectHtml = renderProjectDetail(project1);
   const stepHtml = renderStepCard(step3b);
   const project1Card = projectHtml.match(/<article class="project-card[^>]+data-people="([^"]+)"/);
@@ -96,38 +109,116 @@ test('asociaciones de Sebastian en Proyecto 01 y paso 3B', () => {
 // Línea base anterior a esta actualización: commit 99930cc.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { PLAN_2027 } from '../js/data/plan-2027.js';
+import { axisCells } from '../js/components/gantt-axis.js';
+import { markersFor } from '../js/components/gantt-view.js';
+import { day, makeSchedule } from '../js/components/work-plan-data.js';
 import { ORGANIZATION } from '../js/data/organization.js';
 import { renderProjectCompact, renderProjectDetail, renderProjectProgress } from '../js/components/project-card.js';
+import { renderDashboard } from '../js/components/project-dashboard.js';
 import { RESOLUTION_TYPES } from '../js/components/dialog.js';
 const original = JSON.parse(readFileSync(new URL('./fixtures/preserved.json', import.meta.url)));
+const projectData = JSON.parse(readFileSync(new URL('../datos-proyecto-resoluciones-v3.json', import.meta.url)));
+const nursingData = JSON.parse(readFileSync(new URL('../datos-digitalizacion-enfermeria.json', import.meta.url)));
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+test('Enfermería conserva las ocho hojas y concilia expedientes, cajas y producción sin duplicarlos', () => {
+  const { proyecto, resumen, pregrado, posgrado, avanceMensual, planPendientes, conciliacion, inventarioOrigen2024, hojasFuente } = nursingData;
+  const total = (rows, key) => rows.reduce((sum, row) => sum + (row[key] ?? 0), 0);
+  const keys = ['Expedientes', 'Digitalizados', 'Pendientes'];
+  const figures = rows => keys.map(key => total(rows, key));
+  const rate = (digital, files) => (100 * digital / files).toFixed(2);
+  const compare = (sheet, rows) => {
+    const keys = hojasFuente[sheet].filas[4];
+    assert.deepEqual(rows.map(row => keys.map(key => row[key])), hojasFuente[sheet].filas.slice(5, 5 + rows.length));
+  };
+  assert.equal(proyecto.responsableTrabajoReportado.nombre, 'Adriana Leonardo');
+  assert.equal(Object.keys(hojasFuente).length, 8);
+  compare('Resumen consolidado', resumen.indicadoresOriginales);
+  assert.equal(pregrado.detalle.length, 8);
+  assert.equal(posgrado.especialidades.length, 25);
+  compare('Pregrado', pregrado.detalle);
+  compare('Posgrado especialidades', posgrado.especialidades);
+  compare('Posgrado cajas', [...posgrado.cajas, posgrado.expedientesSinCaja]);
+  compare('Avance mensual', avanceMensual.detalle);
+  compare('Plan de pendientes', planPendientes.detalle);
+  compare('Conciliación y criterios', conciliacion.detalle);
+  compare('Fuente inventario 2024', inventarioOrigen2024.detalle);
+  assert.deepEqual(figures(pregrado.detalle), [6066, 789, 5277]);
+  assert.deepEqual(figures(posgrado.especialidades), [6083, 941, 5142]);
+  assert.deepEqual(figures([...posgrado.cajas, posgrado.expedientesSinCaja]), [6083, 941, 5142]);
+  assert.deepEqual(figures([...pregrado.detalle, ...posgrado.especialidades]), [12149, 1730, 10419]);
+  assert.deepEqual([resumen.total, resumen.pregrado, resumen.posgrado].map(row => rate(row.digitalizados, row.expedientes)), ['14.24', '13.01', '15.47']);
+  assert.deepEqual(posgrado.especialidades.filter(row => row.Avance === 1).map(row => row.Expedientes), [20, 12, 6]);
+  assert.equal(posgrado.especialidades.filter(row => row.Avance > 0 && row.Avance < 1).length, 15);
+  assert.equal(posgrado.especialidades.filter(row => row.Avance === 0).length, 7);
+  assert.equal(new Set(posgrado.cajas.map(row => row['N.º caja Iron Mountain'])).size, 68);
+  assert.equal(pregrado.total['Cajas IM'] + posgrado.cajas.length, 141);
+  assert.deepEqual(['Completa', 'Parcial', 'Sin digitalizar'].map(state => posgrado.cajas.filter(row => row.Estado === state).length), [5, 8, 55]);
+  assert.equal(total(planPendientes.detalle, 'Cajas pendientes'), 128);
+  assert.equal(total(planPendientes.detalle, 'Expedientes pendientes'), 10419);
+  assert.equal(posgrado.expedientesSinCaja.Expedientes, 1);
+  assert.deepEqual(['Expedientes escaneados', 'Hojas escaneadas', 'Cajas procesadas reportadas'].map(key => total(avanceMensual.detalle, key)), [941, 13966, 48]);
+  assert.equal(avanceMensual.detalle[0]['Cajas procesadas reportadas'], null);
+  assert.equal(avanceMensual.anio, null);
+  assert.equal(inventarioOrigen2024.total['Total expedientes'] - resumen.total.expedientes, 1);
+});
+
+test('dashboard v3 conserva las filas de origen y separa ejecución, asignaciones y pendientes', () => {
+  const { actividades, registrosDigitados: records, cronogramasPDF: pdf, documentacionPendiente: pending, hojasFuente, fuentes } = projectData;
+  const total = (rows, key) => rows.reduce((sum, row) => sum + row[key], 0);
+  assert.deepEqual(actividades.map(activity => [activity.estado, activity.avance]), Array(4).fill(['Culminada', 100]));
+  assert.deepEqual(actividades.slice(0, 2).map(activity => total(activity.bloques, 'cantidad')), [2481, 1963]);
+  assert.equal(total(actividades.slice(0, 2), 'totalRecibido'), 4444);
+  assert.equal(records.detalle.length, 359);
+  assert.equal(new Set(records.detalle.map(row => row.anio)).size, 34);
+  assert.deepEqual(records.detalle.map(row => [row.anio, row.facultad, row.modalidad, row.cantidad]), hojasFuente[fuentes.registros]['Hojas con registros'].slice(4));
+  assert.deepEqual(records.porAnio.map(row => [row.anio, row.cantidad]), hojasFuente[fuentes.registros]['Totales por año'].slice(4).filter(row => typeof row[0] === 'number'));
+  assert.equal(total(records.detalle, 'cantidad'), 26441);
+  assert.deepEqual(records.asignacionesPorAnio.map(entry => entry.registrosEnAniosAsignados), [16607, 4258, 1123, 752, 3701]);
+  for (const entry of records.asignacionesPorAnio) {
+    assert.equal(total(records.detalle.filter(row => row.responsablePorAnioAsignado === entry.responsable), 'cantidad'), entry.registrosEnAniosAsignados);
+  }
+  assert.equal(total(records.asignacionesPorAnio, 'registrosEnAniosAsignados'), 26441);
+  assert.equal(pdf.porAnio.length, 13);
+  assert.equal(total(pdf.porAnio, 'cantidad'), 158);
+  assert.deepEqual(pdf.porAnio.map(row => [row.anio, row.ruta, row.cantidad]), hojasFuente[fuentes.cronogramas]['Resumen por año'].filter(row => typeof row[0] === 'number'));
+  assert.equal(pending.detalle.length, 346);
+  assert.equal(new Set(pending.detalle.map(row => row.anio)).size, 31);
+  assert.equal(total(pending.detalle, 'registros'), 26683);
+  assert.deepEqual(pending.detalle.map(row => [row.carrera, row.listado, row.anio, row.registros]), hojasFuente[fuentes.pendientes]['Documentos pendientes'].slice(1));
+  assert.equal(pending.calendariosDetalle.length, 16);
+  assert.deepEqual(pending.calendariosDetalle.map(row => [row.periodoAcademico]), hojasFuente[fuentes.pendientes]['CALENDARIOS ACADEMICOS'].slice(1));
+  assert.ok([...pending.detalle, ...pending.calendariosDetalle].every(row => row.estado === 'Pendiente'));
+  assert.ok([...records.detalle, ...pdf.porAnio].every(row => !Object.hasOwn(row, 'estado')));
+  assert.deepEqual(actividades.flatMap(activity => activity.recursos).map(resource => resource.actividad), [1, 3, 4]);
+});
 test('flujos 01–06, FAENF, personas, catálogos, pasos históricos y estructura autorizada del Proyecto 02', () => {
-  FLOWS.slice(0,6).forEach(flow => {
+  FLOWS.forEach(flow => {
     const preservedFlow = { ...flow };
     delete preservedFlow.visualModifier;
+    delete preservedFlow.flowStatus;
     assert.equal(hash(preservedFlow), original.flows[flow.n]);
   });
   assert.equal(hash(PEOPLE), original.people);
   assert.equal(hash(SYSTEMS), original.systems);
   assert.equal(hash(PROCESS_OPTIONS), original.processes);
   assert.equal(hash(FAENF_SILABOS_LANE), original.faenf);
-  const project2 = { ...FLOWS[6].projects[1] };
+  const project2 = { ...SPECIAL_PROJECTS.projects[1] };
   delete project2.visualModifier;
   assert.equal(hash(project2), original.project2);
-  assert.equal(FLOWS[6].projects[1].mockup.url, './mockups/buscador-secretaria-general-mockup.html');
-  assert.equal(FLOWS[6].projects[1].time, 'Pendiente por revisión');
-  assert.equal(FLOWS[6].projects[1].foot, 'Pendiente por revisión');
-  assert.equal(FLOWS[6].projects[1].timeNote, '');
-  assert.equal(FLOWS[6].projects[1].status, 'Despliegue');
-  assert.deepEqual(FLOWS[6].projects[1].phases.map(phase => phase.title), ['Fase 1 · Buscador MVP', 'Fase 2a · Ajustes e implementación', 'Fase 2b · Producción y despliegue']);
-  const steps7 = structuredClone(FLOWS[6].steps);
+  assert.equal(SPECIAL_PROJECTS.projects[1].mockup.url, './mockups/buscador-secretaria-general-mockup.html');
+  assert.equal(SPECIAL_PROJECTS.projects[1].time, 'Pendiente por revisión');
+  assert.equal(SPECIAL_PROJECTS.projects[1].foot, 'Pendiente por revisión');
+  assert.equal(SPECIAL_PROJECTS.projects[1].timeNote, '');
+  assert.equal(SPECIAL_PROJECTS.projects[1].status, 'Despliegue');
+  assert.deepEqual(SPECIAL_PROJECTS.projects[1].phases.map(phase => phase.title), ['Fase 1 · Buscador MVP', 'Fase 2a · Ajustes e implementación', 'Fase 2b · Producción y despliegue']);
+  const steps7 = structuredClone(SPECIAL_PROJECTS.steps);
   delete steps7.find(step => step.id === 'f7s3b').support;
   assert.equal(hash(steps7), original.steps7);
-  assert.equal(hash(FLOWS[6].projects[0].link.label), hash(original.link ? 'Ver presentación' : ''));
+  assert.equal(hash(SPECIAL_PROJECTS.projects[0].link.label), hash(original.link ? 'Ver presentación' : ''));
 });
 test('Mockup del Proyecto 02 existe y se renderiza como enlace externo seguro', () => {
-  const project = FLOWS[6].projects[1];
+  const project = SPECIAL_PROJECTS.projects[1];
   const mockup = readFileSync(new URL('../mockups/buscador-secretaria-general-mockup.html', import.meta.url), 'utf8');
   const html = renderProjectDetail(project);
   assert.match(mockup, /<!doctype html>/i);
@@ -137,7 +228,7 @@ test('Mockup del Proyecto 02 existe y se renderiza como enlace externo seguro', 
   assert.doesNotMatch(html, /8–10 días|cierre objetivo: 10 días|Cierre objetivo: 10 días hábiles/);
 });
 test('Proyecto 01 con avance global promedio y tres avances específicos del reporte nuevo', () => {
-  const project = FLOWS[6].projects[0];
+  const project = SPECIAL_PROJECTS.projects[0];
   assert.equal(project.status, 'Finalizado');
   assert.equal(project.time, '78.33%');
   assert.equal(project.footStatus, 'Pendiente');
@@ -173,7 +264,7 @@ test('Proyecto 01 con avance global promedio y tres avances específicos del rep
   assert.doesNotMatch(html, /class="project-foot"/);
   assert.match(html, /class="project-foot-actions project-foot-actions--standalone"[\s\S]*?Ver presentación[\s\S]*?Pendiente/);
   assert.doesNotMatch(html, /50 % reportado|15 % reportado|25 % reportado/);
-  assert.ok(!FLOWS[6].duration.includes('2 proyectos activos'));
+  assert.ok(!SPECIAL_PROJECTS.duration.includes('2 proyectos activos'));
 });
 test('organigrama sin titulares inventados y con las funciones oficiales', () => {
   assert.deepEqual(ORGANIZATION.map(r => r.parent), [null, 'secretaria', 'supervisor', 'supervisor']);
@@ -181,25 +272,33 @@ test('organigrama sin titulares inventados y con las funciones oficiales', () =>
   assert.equal(ORGANIZATION.find(r => r.id === 'auxiliar').functions[0], 'Recepción de documentos y verificación.');
   assert.ok(ORGANIZATION.every(r => !('person' in r)));
 });
-test('seis actividades independientes, fechas y cifras oficiales sin avances ficticios', () => {
-  assert.equal(PLAN_2027.length, 6);
-  assert.equal(PLAN_2027[2].title, 'Digitalización de expedientes FAENF');
-  assert.equal(PLAN_2027[5].title, 'Unificación de expedientes administrativos, inventario documental y propuesta para eliminación FAENF — I etapa');
-  assert.ok(PLAN_2027.every(activity => !/\bFAEN\b/.test(activity.title)));
-  assert.deepEqual(PLAN_2027.map(a => [a.start,a.end,a.duration]), [
-    ['2026-12-01','2027-04-27','98 días laborables'],
-    ['2026-11-25','2026-12-15','4 semanas'],
-    ['2026-10-20','2027-11-25','274 días laborables'],
-    ['2027-04-28','2027-05-28','22 días laborables'],
-    ['2027-04-28','2027-05-18','15 días laborables'],
-    ['2027-04-28','2027-08-31','77 días laborables']
+test('Plan y Gantt conservan fechas, duraciones, hitos y referencias sin duplicar proyectos', () => {
+  const source = JSON.parse(readFileSync(new URL('../datos-plan-trabajo-gantt-2027.json', import.meta.url)));
+  const data = { source, resolutions: projectData, nursing: nursingData };
+  const schedule = makeSchedule(data);
+  const calendar = schedule.filter(activity => activity.inicioPlan);
+  const undated = schedule.filter(activity => !activity.inicio);
+  const historical = schedule.filter(activity => activity.tipo === 'historico');
+  assert.equal(source.plan.actividades.length, 13);
+  assert.deepEqual(source.plan.categorias.map(group => source.plan.actividades.filter(activity => activity.categoria === group.id).length), [5, 3, 5]);
+  assert.equal(undated.length, 8);
+  assert.ok(undated.every(row => !row.inicio && !row.finEstimado));
+  assert.equal(calendar.filter(activity => !activity.responsables.length).length, 2);
+  assert.deepEqual(calendar.map(activity => [activity.inicio, activity.finEstimado, activity.duracionDiasLaborablesDeclarada]), [
+    ['2026-12-04', '2027-04-27', 98], ['2026-10-20', '2027-11-25', 274], ['2027-04-28', '2027-05-28', 22],
+    ['2027-04-28', '2027-05-18', 15], ['2027-04-28', '2027-08-31', 77]
   ]);
-  const metrics = PLAN_2027.map(a => a.metrics.map(m => m.value).join(' | '));
-  assert.match(metrics[0], /597 sílabos · 7,173 hojas/);
-  assert.match(metrics[2], /12,450 expedientes · 564,000 hojas/);
-  assert.match(metrics[2], /141 en total · 76 de posgrado · 65 de pregrado/);
-  assert.match(metrics[3], /2,567 expedientes/);
-  assert.match(metrics[4], /877 expedientes/);
-  assert.match(metrics[5], /373 expedientes administrativos · 68,977 hojas/);
-  assert.ok(PLAN_2027.every(a => !('percent' in a) && !('people' in a)));
+  assert.match(calendar[4].titulo, /\bFAEN\b/);
+  assert.equal(calendar[0].responsables.map(person => person.nombre).join(', '), 'Klaudia Talledo, Yomira Diaz, Grace Guillen');
+  const nursing = schedule.filter(activity => activity.id === source.gantt.actividadFAENFRef);
+  assert.equal(nursing.length, 1);
+  assert.equal(nursing[0].avance, 100 * nursingData.resumen.total.digitalizados / nursingData.resumen.total.expedientes);
+  assert.equal(nursing[0].responsables[1].fechaIncorporacionConfirmada, null);
+  assert.ok(calendar.filter(activity => activity !== nursing[0]).every(activity => activity.avance === null));
+  assert.ok(historical.every(activity => activity.avance === 100 && !activity.finReal && !activity.duracionRealDias));
+  const points = historical.flatMap(activity => markersFor(activity, data));
+  assert.equal(new Set(points.map(marker => marker.from)).size, 9);
+  assert.deepEqual(markersFor(nursing[0], data).map(marker => marker.to - marker.from), [31, 30]);
+  assert.deepEqual(axisCells(day('2026-10-01'), day('2027-03-01'), 'mes').map(cell => cell.end - cell.start), [31, 30, 31, 31, 28]);
+  assert.deepEqual(source.gantt.alertas[0].actividades, ['plan-02', 'plan-03']);
 });

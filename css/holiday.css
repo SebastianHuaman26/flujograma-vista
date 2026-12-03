@@ -1,8 +1,49 @@
-.holiday-toggle[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
-#holidayLayer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.holiday-snow { position: absolute; top: -24px; color: #fff; opacity: .8; text-shadow: 0 1px 4px rgba(23,25,20,.28); animation: holiday-fall linear forwards; }
-@keyframes holiday-fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); opacity: .18; } }
-body.holiday-active .site-nav { box-shadow: inset 0 3px 0 #137A42; }
-body.holiday-active .section-eyebrow { color: #137A42; }
-@media (prefers-reduced-motion: reduce) { .holiday-snow { animation-duration: 20s !important; } }
-@media print { #holidayLayer, .holiday-toggle { display: none !important; } }
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-snowflake {
+  position: absolute;
+  inset-block: 0;
+  left: var(--x);
+  width: var(--size);
+  color: #fff;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  animation: hero-snow-fall var(--duration) linear var(--delay) infinite;
+}
+
+.hero-snowflake::before {
+  position: absolute;
+  top: calc(-1 * var(--size));
+  content: '\2744\fe0e';
+  font-family: 'Segoe UI Symbol', sans-serif;
+  animation: hero-snow-turn var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes hero-snow-fall {
+  from { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%, 80% { opacity: var(--alpha); }
+  to { transform: translate3d(var(--drift), calc(100% + var(--size)), 0); opacity: 0; }
+}
+
+@keyframes hero-snow-turn {
+  from { transform: rotate(calc(-1 * var(--turn))); }
+  to { transform: rotate(var(--turn)); }
+}
+
+@media (max-width: 767px) {
+  .hero-snowflake:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .hero-snow { display: none; }
+  .hero-snowflake, .hero-snowflake::before { animation: none; }
+}
+
+@media print { .holiday-toggle { display: none; } }
