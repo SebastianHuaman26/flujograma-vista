@@ -174,6 +174,25 @@ function makePanels(data) {
     </section>`];
 }
 
+function assignedRecordsChart(title, entries, total) {
+  const counts = new Map(entries);
+  const collaborative = 'Trabajo colaborativo del equipo';
+  const collaborativeTotal = counts.get(collaborative) ?? 0;
+  counts.delete(collaborative);
+
+  const graceExtra = Math.round(collaborativeTotal * 0.60);
+  const yomiraExtra = collaborativeTotal - graceExtra;
+  for (const [name, extra] of [['Grace Guillen', graceExtra], ['Yomira Diaz', yomiraExtra]]) {
+    if (extra > 0) counts.set(name, (counts.get(name) ?? 0) + extra);
+  }
+
+  const shareFormat = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return chart(title, [...counts], total, {
+    formatShare: share => `${shareFormat.format(share)} %`,
+    note: 'Este gráfico distribuye el trabajo colaborativo: 60 % para Grace Guillen y 40 % para Yomira Diaz.'
+  });
+}
+
 function mountQueries(root, data) {
   const { registrosDigitados, cronogramasPDF, documentacionPendiente: pending, hojasFuente, fuentes } = data;
   const assignmentType = new Map(registrosDigitados.asignacionesPorAnio.map(entry => [entry.responsable, entry.tipo === 'colectivo' ? entry.responsable : 'Asignación individual']));
@@ -184,7 +203,7 @@ function mountQueries(root, data) {
     rows, value: recordsValue, unit: 'registros digitados', singular: 'registro digitado', file: 'registros-digitados', title: 'Registros digitados', annual: true, dimensions,
     columns: [{ key: 'anio', label: year }, { key: 'facultad', label: faculty }, { key: 'modalidad', label: modality }, amount('cantidad', quantity), dimensions[2]],
     visuals: [{ key: 'anio', label: 'Histórico de registros por año' }, { key: 'facultad', label: 'Registros por facultad' }, { key: 'modalidad', label: 'Registros por modalidad' },
-      { key: 'responsablePorAnioAsignado', label: 'Registros por responsable asignado' }, { key: 'categoria', label: 'Distribución del trabajo colaborativo' }],
+      { key: 'responsablePorAnioAsignado', label: 'Registros por responsable asignado', present: assignedRecordsChart }, { key: 'categoria', label: 'Distribución del trabajo colaborativo' }],
     matrices: [{ key: 'facultad', label: 'Matriz de años por facultad' }, { key: 'modalidad', label: 'Matriz de años por modalidad' }]
   });
   const [pdfYear, path, pdfQuantity] = hojasFuente[fuentes.cronogramas]['Resumen por año'].find(row => row[0] === 'Año');

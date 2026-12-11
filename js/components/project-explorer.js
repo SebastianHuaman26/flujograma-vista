@@ -22,7 +22,7 @@ function group(rows, key) {
   return groups;
 }
 
-function chart(title, entries, total, { pending = false, chronological = false, sourceOrder = false, display = format, share = true } = {}) {
+function chart(title, entries, total, { pending = false, chronological = false, sourceOrder = false, display = format, share = true, formatShare = percent, note } = {}) {
   const max = Math.max(1, ...entries.map(([, value]) => value));
   if (chronological) entries.sort(([a], [b]) => collator.compare(a, b));
   else if (!sourceOrder) entries.sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]));
@@ -30,8 +30,9 @@ function chart(title, entries, total, { pending = false, chronological = false, 
     <figcaption>${esc(title)}</figcaption>
     ${entries.length ? `<ol${entries.length > 8 ? ` tabindex="0" aria-label="${esc(title)}"` : ''}>${entries.map(([label, value]) => `<li>
       <span>${esc(label)}</span><span class="dashboard-bar" aria-hidden="true"><span style="--bar:${100 * value / max}%"></span></span>
-      <span class="dashboard-chart-value"><b>${esc(display(value))}</b>${share ? ` <small>${percent(percentage(value, total))}</small>` : ''}</span>
-    </li>`).join('')}</ol>` : '<p>Sin datos para mostrar.</p>'}
+      <span class="dashboard-chart-value"><b>${esc(display(value))}</b>${share ? ` <small>${esc(formatShare(percentage(value, total)))}</small>` : ''}</span>
+    </li>`).join('')}</ol>` : '<p>Sin datos para mostrar.</p>'}${note ? `
+    <small class="dashboard-note">${esc(note)}</small>` : ''}
   </figure>`;
 }
 
@@ -194,7 +195,8 @@ function mountExplorer(root, config) {
       summary.textContent = `${format(matches.length)} ${matches.length === 1 ? 'fila' : 'filas'} · ${format(yearsWithMatches)} ${yearsWithMatches === 1 ? 'año' : 'años'} · ${format(total)} ${total === 1 ? singular : unit}${pendingDimensions}`;
     }
     const total = sum(matches, value);
-    const charts = visuals.map(({ key, label }) => chart(label, distribution(matches, key, value), total, { pending, chronological: key === 'anio' }));
+    const charts = visuals.map(({ key, label, present = chart }) =>
+      present(label, distribution(matches, key, value), total, { pending, chronological: key === 'anio' }));
     visual.innerHTML = `<div class="dashboard-charts">${charts.join('')}</div>
       ${matrices.map(({ key, label }) => matrix(matches, key, value, label, calendar)).join('')}
       ${annual && matches.length ? yearExplorer(matches, columns, value, filters.orden, unit, pending, rowIndex) : ''}
